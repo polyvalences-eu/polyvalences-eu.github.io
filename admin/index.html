@@ -158,6 +158,7 @@
         /* ===== SECTION ===== */
         .section-header {
             display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 10px;
             margin-bottom: 16px;
         }
         .section-header h2 {
@@ -429,6 +430,9 @@
         }
         .edl-form input:focus, .edl-form select:focus, .edl-form textarea:focus { outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue); }
         .edl-form .edl-form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .edl-form .edl-form-row > div { min-width:0; }
+        .edl-form input[type="date"] { min-width:0; padding-left:10px; padding-right:8px; }
+        .edl-form .fi-line-row { grid-template-columns:0.7fr 1.35fr 1fr; }
         .edl-form h4 { font-size:14px; font-weight:700; color:var(--navy); margin:22px 0 2px; }
         .edl-form .edl-form-hint { font-size:13px; color:var(--slate-600); margin-top:6px; line-height:1.45; }
         .edl-form .edl-dmg-row { border:1px solid var(--slate-200); border-radius:10px; padding:10px 12px 12px; margin-top:10px; }
@@ -801,6 +805,79 @@
             <div class="edl-form-actions">
                 <button class="primary" id="btnSendEdlEmail" onclick="submitSendEdlEmail()">Envoyer</button>
                 <button class="secondary" onclick="document.getElementById('edlEmailModal').classList.remove('show')">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale facture libre (client sans compte) -->
+    <div class="modal-overlay" id="freeInvModal">
+        <div class="modal-content edl-form">
+            <h3 style="font-size:17px; font-weight:700; color:var(--navy); margin-bottom:6px;" id="freeInvTitle">Nouvelle facture</h3>
+            <p class="edl-form-hint">Pour un client sans compte. En brouillon, elle reste modifiable. Une fois émise, elle reçoit son numéro et ne peut plus être modifiée.</p>
+
+            <h4>Client</h4>
+            <label for="fiName">Entreprise ou nom du client</label>
+            <input type="text" id="fiName" autocomplete="off">
+            <label for="fiAddress">Adresse de facturation</label>
+            <input type="text" id="fiAddress" autocomplete="off" placeholder="Rue, code postal, ville">
+            <div class="edl-form-row">
+                <div><label for="fiSiret">SIRET</label><input type="text" id="fiSiret" inputmode="numeric" autocomplete="off"></div>
+                <div><label for="fiRef">Référence du client</label><input type="text" id="fiRef" autocomplete="off" placeholder="N° de commande"></div>
+            </div>
+            <label for="fiEmail">Email pour l'envoi de la facture</label>
+            <input type="email" id="fiEmail" inputmode="email" autocomplete="off" placeholder="compta@entreprise.fr">
+
+            <h4>Dates</h4>
+            <label for="fiIssued">Date de la facture</label>
+            <input type="date" id="fiIssued" onchange="freeInvSyncDue()">
+            <div class="edl-form-row">
+                <div><label for="fiDelay">Délai de paiement</label>
+                    <select id="fiDelay" onchange="freeInvSyncDue()">
+                        <option value="0">À réception</option>
+                        <option value="30" selected>30 jours</option>
+                        <option value="45">45 jours</option>
+                        <option value="60">60 jours</option>
+                        <option value="custom">Autre date</option>
+                    </select>
+                </div>
+                <div><label for="fiDue">Échéance</label><input type="date" id="fiDue" onchange="freeInvDelayFromDates()"></div>
+            </div>
+            <label for="fiService">Date de la prestation</label>
+            <input type="date" id="fiService">
+
+            <h4>Prestations</h4>
+            <div id="fiLines"></div>
+            <button type="button" class="edl-dmg-add" onclick="freeInvAddLine()"><i class="fas fa-plus"></i> Ajouter une ligne</button>
+
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-top:18px; padding-top:14px; border-top:1px solid var(--slate-200);">
+                <span style="font-size:14px; font-weight:600; color:var(--slate-700);">Net à payer <span style="font-weight:400; color:var(--slate-600);">(TVA non applicable)</span></span>
+                <span style="font-size:22px; font-weight:800; color:var(--navy); white-space:nowrap;" id="fiTotal">0,00 €</span>
+            </div>
+
+            <label for="fiNotes">Note sur la facture (facultatif)</label>
+            <textarea id="fiNotes" rows="2"></textarea>
+
+            <div class="edl-form-actions">
+                <button class="primary" id="btnFreeInvSave" onclick="saveFreeInvoice(false)">Enregistrer le brouillon</button>
+                <button class="secondary" onclick="document.getElementById('freeInvModal').classList.remove('show')">Annuler</button>
+            </div>
+            <div class="edl-form-actions" style="margin-top:10px;">
+                <button class="primary" id="btnFreeInvIssue" onclick="saveFreeInvoice(true)" style="background:#047857;">Émettre la facture</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale envoi facture par email -->
+    <div class="modal-overlay" id="invEmailModal">
+        <div class="modal-content edl-form">
+            <h3 style="font-size:17px; font-weight:700; color:var(--navy); margin-bottom:6px;">Envoyer la facture par email</h3>
+            <p class="edl-form-hint" id="invEmailInfo"></p>
+            <label for="invEmailTo">Adresse email du destinataire</label>
+            <input type="email" id="invEmailTo" inputmode="email" autocomplete="off" placeholder="compta@entreprise.fr">
+            <p class="edl-form-hint">Le destinataire reçoit un lien pour consulter et imprimer la facture, sans créer de compte. Le lien reste valable 30 jours.</p>
+            <div class="edl-form-actions">
+                <button class="primary" id="btnSendInvEmail" onclick="submitSendInvoiceEmail()">Envoyer</button>
+                <button class="secondary" onclick="document.getElementById('invEmailModal').classList.remove('show')">Annuler</button>
             </div>
         </div>
     </div>
@@ -1277,14 +1354,18 @@
                 Factures
                 <span class="count" id="invoicesCount" style="background:var(--emerald-pale); color:var(--emerald);">0</span>
             </h2>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
                 <select id="invoicesFilter" onchange="loadAdminInvoices()" style="padding:8px 12px; border:1px solid var(--slate-200); border-radius:8px; font-size:13px; font-family:'DM Sans',sans-serif; color:var(--slate-600); cursor:pointer;">
                     <option value="all">Toutes</option>
                     <option value="pending">Impayées</option>
                     <option value="overdue">En retard</option>
                     <option value="paid">Payées</option>
                     <option value="cancelled">Annulées</option>
+                    <option value="draft">Brouillons</option>
                 </select>
+                <button class="btn-refresh" onclick="openFreeInvoice()" style="background:#047857; color:white; border-color:#047857; white-space:nowrap;">
+                    <i class="fas fa-plus"></i> Nouvelle facture
+                </button>
                 <button class="btn-refresh" onclick="loadAdminInvoices()">
                     <i class="fas fa-sync-alt"></i>
                 </button>
@@ -2436,7 +2517,8 @@
             const today = new Date().toISOString().split('T')[0];
 
             // Stats
-            const pending = adminInvoicesData.filter(i => i.status === 'pending');
+            const drafts = adminInvoicesData.filter(i => i.is_draft);
+            const pending = adminInvoicesData.filter(i => i.status === 'pending' && !i.is_draft);
             const overdue = pending.filter(i => i.due_date && i.due_date < today);
             const paid = adminInvoicesData.filter(i => i.status === 'paid');
             const caTotal = paid.reduce((s, i) => s + (i.total_ht || 0), 0);
@@ -2452,6 +2534,7 @@
             else if (filter === 'overdue') filtered = overdue;
             else if (filter === 'paid') filtered = paid;
             else if (filter === 'cancelled') filtered = adminInvoicesData.filter(i => i.status === 'cancelled');
+            else if (filter === 'draft') filtered = drafts;
             else filtered = adminInvoicesData; // all
 
             document.getElementById('invoicesCount').textContent = filtered.length;
@@ -2462,11 +2545,13 @@
             }
 
             container.innerHTML = filtered.map(inv => {
-                const isOverdue = inv.status === 'pending' && inv.due_date && inv.due_date < today;
+                const isDraft = !!inv.is_draft;
+                const isOverdue = !isDraft && inv.status === 'pending' && inv.due_date && inv.due_date < today;
                 const isPaid = inv.status === 'paid';
                 const isCancelled = inv.status === 'cancelled';
 
                 let stColor = '#d97706', stBg = '#d9770615', stLabel = 'Impayée', stIcon = 'clock';
+                if (isDraft) { stColor = '#475569'; stBg = '#47556915'; stLabel = 'Brouillon'; stIcon = 'pen'; }
                 if (isOverdue) { stColor = '#dc2626'; stBg = '#dc262615'; stLabel = 'En retard'; stIcon = 'exclamation-triangle'; }
                 if (isPaid) { stColor = '#059669'; stBg = '#05966915'; stLabel = 'Payée'; stIcon = 'check-circle'; }
                 if (isCancelled) { stColor = '#94a3b8'; stBg = '#94a3b815'; stLabel = 'Annulée'; stIcon = 'ban'; }
@@ -2481,10 +2566,11 @@
                     </div>
                     <div class="user-info">
                         <div class="user-name">
-                            ${inv.invoice_number}
+                            ${isDraft ? 'Facture à émettre' : inv.invoice_number}
                             <span class="type-badge" style="background:${stBg}; color:${stColor};">${stLabel}</span>
+                            ${inv.is_free ? '<span class="type-badge" style="background:#eff6ff; color:#1d4ed8;">Sans compte</span>' : ''}
                         </div>
-                        <div class="user-email">${inv.client_name || '—'} · ${inv.client_email || ''}</div>
+                        <div class="user-email">${edlEsc(inv.client_name || '—')}${inv.client_email ? ' · ' + edlEsc(inv.client_email) : ''}</div>
                         <div class="user-details">
                             <span><i class="fas fa-calendar"></i> Échéance : ${dueStr}</span>
                             ${inv.notes ? '<span><i class="fas fa-link"></i> ' + inv.notes.substring(0, 50) + '</span>' : ''}
@@ -2532,6 +2618,7 @@
             if (isPaid) { stLabel = 'Payée' + (inv.paid_at ? ' le ' + inv.paid_at.split('-').reverse().join('/') : ''); stColor = '#059669'; stBg = '#05966910'; }
             else if (isOverdue) { stLabel = 'En retard — échéance dépassée depuis le ' + inv.due_date.split('-').reverse().join('/'); stColor = '#dc2626'; stBg = '#dc262610'; }
             else { stLabel = 'En attente de paiement — échéance le ' + (inv.due_date ? inv.due_date.split('-').reverse().join('/') : '—'); stColor = '#d97706'; stBg = '#d9770610'; }
+            if (inv.is_draft) { stLabel = 'Brouillon — pas encore émise, modifiable'; stColor = '#475569'; stBg = '#47556910'; }
 
             const unitLabels = { 'forfait': 'Forfait', 'jour': 'Jour(s)', 'trajet': 'Trajet(s)', 'km': 'Km', 'Ens.': 'Ens.' };
 
@@ -2548,8 +2635,8 @@
 
                 <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; margin-bottom:24px;">
                     <div>
-                        <div style="font-size:22px; font-weight:800; color:var(--navy);">${inv.invoice_number}</div>
-                        <div style="font-size:13px; color:var(--slate-500);">Émise le ${inv.issued_at ? inv.issued_at.split('-').reverse().join('/') : '—'}</div>
+                        <div style="font-size:22px; font-weight:800; color:var(--navy);">${inv.is_draft ? 'Facture à émettre' : inv.invoice_number}</div>
+                        <div style="font-size:13px; color:var(--slate-500);">${inv.is_draft ? 'Datée du' : 'Émise le'} ${inv.issued_at ? inv.issued_at.split('-').reverse().join('/') : '—'}</div>
                     </div>
                     <div style="text-align:right;">
                         <div style="font-size:28px; font-weight:800; color:var(--navy);">${inv.total_ht ? inv.total_ht.toLocaleString('fr-FR', {minimumFractionDigits: 2}) + ' €' : '—'}</div>
@@ -2616,8 +2703,25 @@
                     </button>
                 </div>`;
 
+            // Facture libre en brouillon : modifier, émettre, supprimer. Facture émise : envoi par email.
+            const fiBtn = "border:none; padding:12px 24px; border-radius:10px; font-size:14px; font-weight:700; cursor:pointer; font-family:'DM Sans',sans-serif; display:inline-flex; align-items:center; gap:8px;";
+            if (inv.is_draft) {
+                html += `
+                <div style="display:flex; gap:12px; flex-wrap:wrap; padding-top:16px; border-top:1px solid var(--slate-200);">
+                    <button onclick="openFreeInvoice(${inv.id})" style="${fiBtn} background:var(--navy); color:white;"><i class="fas fa-pen"></i> Modifier le brouillon</button>
+                    <button onclick="issueFreeInvoice(${inv.id})" style="${fiBtn} background:#047857; color:white;"><i class="fas fa-check"></i> Émettre la facture</button>
+                    <button onclick="deleteFreeInvoiceDraft(${inv.id})" style="${fiBtn} background:none; border:1px solid #fca5a5; color:#b91c1c;"><i class="fas fa-trash"></i> Supprimer le brouillon</button>
+                </div>`;
+            } else if (inv.status !== 'cancelled') {
+                html += `
+                <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; padding:16px 0; border-top:1px solid var(--slate-200);">
+                    <button onclick="openSendInvoiceEmail(${inv.id})" style="${fiBtn} background:var(--blue); color:white;"><i class="fas fa-paper-plane"></i> Envoyer par email</button>
+                    ${inv.sent_at ? '<span style="font-size:13px; color:var(--slate-600);">Dernier envoi : ' + edlEsc(inv.sent_to || '') + '</span>' : ''}
+                </div>`;
+            }
+
             // ACTION BUTTONS (only if pending)
-            if (inv.status === 'pending') {
+            if (inv.status === 'pending' && !inv.is_draft) {
                 html += `
                 <div style="display:flex; gap:12px; flex-wrap:wrap; padding-top:16px; border-top:1px solid var(--slate-200);">
                     <button onclick="markInvoicePaid(${inv.id})" id="btnMarkPaid" style="background:var(--emerald); color:white; border:none; padding:12px 24px; border-radius:10px; font-size:14px; font-weight:700; cursor:pointer; font-family:'DM Sans',sans-serif; display:flex; align-items:center; gap:8px;">
@@ -2765,6 +2869,11 @@
     }
 
     async function printAdminInvoice(invoiceId) {
+        const knownInv = adminInvoicesData.find(i => i.id === invoiceId);
+        if (knownInv && knownInv.is_free) {
+            window.open(API + '/api/invoices/' + invoiceId + '/view?token=' + authToken, '_blank');
+            return;
+        }
         try {
             const res = await fetch(API + '/api/invoices/' + invoiceId, {
                 headers: { 'Authorization': 'Bearer ' + authToken }
@@ -2905,6 +3014,265 @@
         } catch (err) {
             console.error('Print invoice failed:', err);
             showToast('Erreur impression', 'error');
+        }
+    }
+
+    // ===== FACTURE LIBRE (client sans compte) =====
+    let freeInvEditId = null;       // id du brouillon en cours de modification, sinon null
+    let freeInvInspectionId = null; // EDL d'origine quand on vient du bouton « Facturer »
+    let freeInvLines = [];
+    let sendInvId = null;
+    const FREE_INV_UNITS = { 'forfait': 'Forfait', 'trajet': 'Trajet', 'jour': 'Jour', 'km': 'Km' };
+
+    function freeInvIsoDate(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function freeInvSyncDue() {
+        const issued = document.getElementById('fiIssued').value;
+        if (!issued) return;
+        const delay = document.getElementById('fiDelay').value;
+        if (delay === 'custom') return; // date saisie à la main : on n'y touche pas
+        const d = new Date(issued + 'T12:00:00');
+        d.setDate(d.getDate() + parseInt(delay, 10));
+        document.getElementById('fiDue').value = freeInvIsoDate(d);
+    }
+
+    // Retrouve le délai à partir des deux dates (ouverture d'un brouillon, ou échéance modifiée à la main)
+    function freeInvDelayFromDates() {
+        const issued = document.getElementById('fiIssued').value, due = document.getElementById('fiDue').value;
+        if (!issued || !due) return;
+        const days = Math.round((new Date(due + 'T12:00:00') - new Date(issued + 'T12:00:00')) / 86400000);
+        document.getElementById('fiDelay').value = [0, 30, 45, 60].includes(days) ? String(days) : 'custom';
+    }
+
+    function freeInvReadLines() {
+        document.querySelectorAll('#fiLines .edl-dmg-row').forEach((row, i) => {
+            if (!freeInvLines[i]) return;
+            freeInvLines[i].description = row.querySelector('[data-f="description"]').value;
+            freeInvLines[i].sub_description = row.querySelector('[data-f="sub_description"]').value;
+            freeInvLines[i].quantity = row.querySelector('[data-f="quantity"]').value;
+            freeInvLines[i].unit = row.querySelector('[data-f="unit"]').value;
+            freeInvLines[i].unit_price = row.querySelector('[data-f="unit_price"]').value;
+        });
+    }
+
+    function freeInvNum(v) {
+        const n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/\s/g, '').replace(',', '.'));
+        return isFinite(n) ? n : 0;
+    }
+
+    function freeInvUpdateTotal() {
+        freeInvReadLines();
+        const total = freeInvLines.reduce((s, l) => s + (freeInvNum(l.quantity) || 0) * freeInvNum(l.unit_price), 0);
+        document.getElementById('fiTotal').textContent = total.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    }
+
+    function freeInvRenderLines() {
+        document.getElementById('fiLines').innerHTML = freeInvLines.map((l, i) => `
+            <div class="edl-dmg-row">
+                <label for="fiL${i}d">Objet</label>
+                <input type="text" id="fiL${i}d" data-f="description" value="${edlEsc(l.description || '')}" placeholder="Convoyage Paris → Lyon">
+                <label for="fiL${i}s">Précision (facultatif)</label>
+                <input type="text" id="fiL${i}s" data-f="sub_description" value="${edlEsc(l.sub_description || '')}" placeholder="Véhicule, immatriculation…">
+                <div class="edl-form-row fi-line-row">
+                    <div><label for="fiL${i}q">Quantité</label><input type="text" id="fiL${i}q" data-f="quantity" inputmode="decimal" value="${edlEsc(l.quantity === undefined || l.quantity === null ? 1 : l.quantity)}" oninput="freeInvUpdateTotal()"></div>
+                    <div><label for="fiL${i}u">Unité</label><select id="fiL${i}u" data-f="unit">${Object.keys(FREE_INV_UNITS).map(u => '<option value="' + u + '"' + ((l.unit || 'forfait') === u ? ' selected' : '') + '>' + FREE_INV_UNITS[u] + '</option>').join('')}</select></div>
+                    <div><label for="fiL${i}p">Prix (€)</label><input type="text" id="fiL${i}p" data-f="unit_price" inputmode="decimal" value="${edlEsc(l.unit_price === undefined || l.unit_price === null ? '' : l.unit_price)}" oninput="freeInvUpdateTotal()"></div>
+                </div>
+                ${freeInvLines.length > 1 ? '<button type="button" class="edl-dmg-remove" onclick="freeInvRemoveLine(' + i + ')">Retirer cette ligne</button>' : ''}
+            </div>`).join('');
+        freeInvUpdateTotal();
+    }
+
+    function freeInvAddLine() {
+        freeInvReadLines();
+        freeInvLines.push({ description: '', sub_description: '', quantity: 1, unit: 'forfait', unit_price: '' });
+        freeInvRenderLines();
+    }
+
+    function freeInvRemoveLine(i) {
+        freeInvReadLines();
+        freeInvLines.splice(i, 1);
+        freeInvRenderLines();
+    }
+
+    function freeInvFill(v) {
+        document.getElementById('fiName').value = v.client_name || '';
+        document.getElementById('fiAddress').value = v.client_address || '';
+        document.getElementById('fiSiret').value = v.client_siret || '';
+        document.getElementById('fiRef').value = v.client_ref || '';
+        document.getElementById('fiEmail').value = v.client_email || '';
+        document.getElementById('fiNotes').value = v.notes || '';
+        document.getElementById('fiIssued').value = v.issued_at || freeInvIsoDate(new Date());
+        if (v.due_date) { document.getElementById('fiDue').value = v.due_date; freeInvDelayFromDates(); }
+        else { document.getElementById('fiDelay').value = '30'; freeInvSyncDue(); }
+        document.getElementById('fiService').value = v.service_date || '';
+        freeInvLines = (v.lines && v.lines.length) ? v.lines.map(l => ({ ...l })) : [{ description: '', sub_description: '', quantity: 1, unit: 'forfait', unit_price: '' }];
+        freeInvRenderLines();
+    }
+
+    function freeInvShow() {
+        const modal = document.getElementById('freeInvModal');
+        modal.classList.add('show');
+        modal.scrollTop = 0;
+        const box = modal.querySelector('.modal-content');
+        if (box) box.scrollTop = 0;
+    }
+
+    // Sans argument : nouvelle facture. Avec un id : modification d'un brouillon.
+    async function openFreeInvoice(draftId) {
+        freeInvEditId = null;
+        freeInvInspectionId = null;
+        if (draftId) {
+            try {
+                const res = await fetch(API + '/api/invoices/' + draftId, { headers: { 'Authorization': 'Bearer ' + authToken } });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.invoice) { showToast(data.error || 'Facture introuvable', 'error'); return; }
+                freeInvEditId = draftId;
+                document.getElementById('freeInvTitle').textContent = 'Modifier le brouillon';
+                freeInvFill({ ...data.invoice, lines: data.lines || [] });
+            } catch (err) { showToast('Erreur de connexion', 'error'); return; }
+        } else {
+            document.getElementById('freeInvTitle').textContent = 'Nouvelle facture';
+            freeInvFill({});
+        }
+        freeInvShow();
+    }
+
+    // Depuis un état des lieux : préremplit le client et l'objet, il reste à saisir le montant
+    async function openFreeInvoiceFromEdl(inspectionId) {
+        try {
+            const insp = await fetchEdlDetail(inspectionId);
+            const vehicle = [insp.brand, insp.model].filter(Boolean).join(' ');
+            const day = (insp.edl_datetime || insp.created_at || '').substring(0, 10);
+            const hasDay = /^\d{4}-\d{2}-\d{2}$/.test(day);
+            const typeTxt = insp.type === 'departure' ? ' de départ' : insp.type === 'arrival' ? ' d\'arrivée' : '';
+            freeInvEditId = null;
+            document.getElementById('freeInvTitle').textContent = 'Nouvelle facture';
+            freeInvFill({
+                client_name: insp.company_name || insp.cedant_company || insp.prenant_company || '',
+                client_email: insp.contact_email || '',
+                service_date: hasDay ? day : '',
+                lines: [{
+                    description: 'Convoyage' + (vehicle ? ' ' + vehicle : '') + (insp.plate ? ' ' + insp.plate : ''),
+                    sub_description: 'État des lieux' + typeTxt + (hasDay ? ' du ' + day.split('-').reverse().join('/') : ''),
+                    quantity: 1, unit: 'forfait', unit_price: ''
+                }]
+            });
+            freeInvInspectionId = inspectionId;
+            freeInvShow();
+        } catch (err) { showToast(err.message || 'Erreur de connexion', 'error'); }
+    }
+
+    async function saveFreeInvoice(issue) {
+        freeInvReadLines();
+        const payload = {
+            client_name: document.getElementById('fiName').value.trim(),
+            client_address: document.getElementById('fiAddress').value.trim(),
+            client_siret: document.getElementById('fiSiret').value.trim(),
+            client_ref: document.getElementById('fiRef').value.trim(),
+            client_email: document.getElementById('fiEmail').value.trim(),
+            issued_at: document.getElementById('fiIssued').value,
+            due_date: document.getElementById('fiDue').value,
+            service_date: document.getElementById('fiService').value,
+            notes: document.getElementById('fiNotes').value.trim(),
+            inspection_id: freeInvInspectionId,
+            lines: freeInvLines.map(l => ({
+                description: (l.description || '').trim(), sub_description: (l.sub_description || '').trim(),
+                quantity: freeInvNum(l.quantity) || 1, unit: l.unit || 'forfait', unit_price: freeInvNum(l.unit_price)
+            }))
+        };
+        if (!payload.client_name) { showToast('Indiquez l\'entreprise ou le nom du client.', 'error'); document.getElementById('fiName').focus(); return; }
+        if (payload.lines.some(l => !l.description)) { showToast('Chaque ligne doit avoir un objet.', 'error'); return; }
+        const total = payload.lines.reduce((s, l) => s + l.quantity * l.unit_price, 0);
+        if (issue && !(total > 0)) { showToast('Saisissez le montant avant d\'émettre la facture.', 'error'); return; }
+        if (issue && !confirm('Émettre cette facture de ' + total.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' € ?\n\nElle recevra son numéro définitif et ne pourra plus être modifiée.')) return;
+
+        const btnSave = document.getElementById('btnFreeInvSave'), btnIssue = document.getElementById('btnFreeInvIssue');
+        btnSave.disabled = true; btnIssue.disabled = true;
+        try {
+            const res = await fetch(API + (freeInvEditId ? '/api/admin/invoices/' + freeInvEditId + '/free' : '/api/admin/invoices/free'), {
+                method: freeInvEditId ? 'PUT' : 'POST',
+                headers: { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success) { showToast(data.error || 'Enregistrement impossible', 'error'); return; }
+            const id = data.id;
+            freeInvEditId = id; // si l'émission échoue, un nouvel essai ne recrée pas de brouillon
+            let message = data.message;
+            if (issue) {
+                const res2 = await fetch(API + '/api/admin/invoices/' + id + '/issue', { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken } });
+                const data2 = await res2.json().catch(() => ({}));
+                if (!res2.ok || !data2.success) { showToast((data2.error || 'Émission impossible') + ' Le brouillon est conservé.', 'error'); return; }
+                message = data2.message;
+            }
+            document.getElementById('freeInvModal').classList.remove('show');
+            showToast(message);
+            switchAdminTab('invoices');
+            await loadAdminInvoices();
+            openAdminInvoiceDetail(id);
+        } catch (err) {
+            showToast('Erreur de connexion', 'error');
+        } finally {
+            btnSave.disabled = false; btnIssue.disabled = false;
+        }
+    }
+
+    async function issueFreeInvoice(id) {
+        if (!confirm('Émettre cette facture ?\n\nElle recevra son numéro définitif et ne pourra plus être modifiée.')) return;
+        try {
+            const res = await fetch(API + '/api/admin/invoices/' + id + '/issue', { method: 'POST', headers: { 'Authorization': 'Bearer ' + authToken } });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success) { showToast(data.error || 'Émission impossible', 'error'); return; }
+            showToast(data.message);
+            await loadAdminInvoices();
+            openAdminInvoiceDetail(id);
+        } catch (err) { showToast('Erreur de connexion', 'error'); }
+    }
+
+    async function deleteFreeInvoiceDraft(id) {
+        if (!confirm('Supprimer ce brouillon ? Cette action est définitive.')) return;
+        try {
+            const res = await fetch(API + '/api/admin/invoices/' + id, { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + authToken } });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success) { showToast(data.error || 'Suppression impossible', 'error'); return; }
+            showToast('Brouillon supprimé.');
+            loadAdminInvoices();
+        } catch (err) { showToast('Erreur de connexion', 'error'); }
+    }
+
+    function openSendInvoiceEmail(id) {
+        const inv = adminInvoicesData.find(i => i.id === id) || {};
+        sendInvId = id;
+        document.getElementById('invEmailInfo').textContent = 'Facture ' + (inv.invoice_number || '') + (inv.client_name ? ' — ' + inv.client_name : '');
+        document.getElementById('invEmailTo').value = inv.client_email || (inv.is_free ? '' : (inv.email || ''));
+        document.getElementById('invEmailModal').classList.add('show');
+        document.getElementById('invEmailTo').focus();
+    }
+
+    async function submitSendInvoiceEmail() {
+        const email = document.getElementById('invEmailTo').value.trim();
+        if (!email) { showToast('Saisissez l\'adresse email du destinataire.', 'error'); return; }
+        const btn = document.getElementById('btnSendInvEmail');
+        btn.disabled = true; btn.textContent = 'Envoi…';
+        try {
+            const res = await fetch(API + '/api/admin/invoices/' + sendInvId + '/send-email', {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success) { showToast(data.error || 'Envoi impossible', 'error'); return; }
+            document.getElementById('invEmailModal').classList.remove('show');
+            showToast(data.message);
+            await loadAdminInvoices();
+            openAdminInvoiceDetail(sendInvId);
+        } catch (err) {
+            showToast('Erreur de connexion', 'error');
+        } finally {
+            btn.disabled = false; btn.textContent = 'Envoyer';
         }
     }
 
@@ -4360,6 +4728,7 @@
             } else {
                 actionHtml += ' <button class="btn-action btn-action-blue" onclick="event.stopPropagation();openSendEdlEmail(' + e.id + ')"><i class="fas fa-paper-plane"></i> Envoyer</button>';
                 actionHtml += ' <button class="btn-action btn-action-gray" onclick="event.stopPropagation();openEditEdl(' + e.id + ')"><i class="fas fa-pen"></i> Modifier</button>';
+                actionHtml += ' <button class="btn-action btn-action-green" onclick="event.stopPropagation();openFreeInvoiceFromEdl(' + e.id + ')"><i class="fas fa-file-invoice-dollar"></i> Facturer</button>';
             }
 
             return `<tr>
