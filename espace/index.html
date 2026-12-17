@@ -596,9 +596,6 @@
 
         /* ===== MODALS RESPONSIVE (all mobile) ===== */
         @media (max-width: 768px) {
-            #contestModalBg { padding: 10px !important; }
-            #contestModalBg > div { width: 100% !important; max-width: none !important; padding: 20px 16px !important; border-radius: 14px !important; }
-            #contestModalBg textarea { font-size: 16px !important; }
         }
     </style>
 </head>
@@ -1162,21 +1159,6 @@
                 <div style="text-align:center; padding:40px; color:var(--slate-400);">
                     <i class="fas fa-spinner fa-spin" style="font-size:24px; margin-bottom:12px; display:block;"></i>
                     Chargement...
-                </div>
-            </div>
-        </div>
-
-        <!-- MODALE CONTESTATION EDL -->
-        <div id="contestModalBg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center">
-            <div style="background:white;border-radius:16px;padding:28px 24px;max-width:480px;width:90%;max-height:80vh;overflow-y:auto">
-                <h3 style="font-size:18px;font-weight:700;margin-bottom:20px">Contester cet état des lieux</h3>
-                <div style="margin-bottom:14px">
-                    <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Motif de la contestation</label>
-                    <textarea id="contestReason" rows="4" style="width:100%;padding:10px;border:1px solid var(--slate-200);border-radius:8px;font-size:14px;font-family:inherit;box-sizing:border-box" placeholder="Décrivez le problème constaté..."></textarea>
-                </div>
-                <div style="display:flex;gap:10px;margin-top:20px">
-                    <button onclick="closeContestModal()" style="flex:1;padding:12px;border:1px solid var(--slate-200);border-radius:10px;background:white;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Annuler</button>
-                    <button id="contestSubmitBtn" onclick="submitContest()" style="flex:1;padding:12px;border:none;border-radius:10px;background:#dc2626;color:white;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">Envoyer la contestation</button>
                 </div>
             </div>
         </div>
@@ -3772,7 +3754,6 @@ async function signCharter() {
     }
 
     // ===== ÉTATS DES LIEUX (EDL) =====
-    let currentContestId = null;
 
     async function loadEdlList() {
         const container = document.getElementById('edlList');
@@ -3809,9 +3790,6 @@ async function signCharter() {
                     statusBadge = '<span style="background:var(--slate-100);color:var(--slate-500);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700">' + (edl.status || 'Brouillon') + '</span>';
                 }
 
-                // Contestation possible : statut signed/signed_absent et pas déjà contesté (plus de délai)
-                const canContest = !edl.contested && (edl.status === 'signed' || edl.status === 'signed_absent');
-
                 html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:16px;border:1px solid var(--slate-100);border-radius:12px;margin-bottom:10px;background:white">';
                 html += '<div>';
                 html += '<div style="font-size:15px;font-weight:700;color:var(--navy)">' + (edl.plate || '—') + ' <span style="font-weight:400;color:var(--slate-500);font-size:13px">— EDL ' + typeLabel + '</span></div>';
@@ -3820,58 +3798,12 @@ async function signCharter() {
                 html += '</div>';
                 html += '<div style="display:flex;gap:8px;align-items:center;flex-shrink:0">';
                 html += '<a href="' + API + '/api/inspections/' + edl.id + '/pdf?token=' + authToken + '" target="_blank" style="padding:8px 14px;background:var(--blue);color:white;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap"><i class="fas fa-file-alt" style="margin-right:4px"></i>Voir</a>';
-                if (canContest) {
-                    html += '<button onclick="openContestModal(' + edl.id + ')" style="padding:8px 14px;background:#dc2626;color:white;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap"><i class="fas fa-exclamation-triangle" style="margin-right:4px"></i>Contester</button>';
-                }
                 html += '</div></div>';
             });
 
             container.innerHTML = html;
         } catch (e) {
             container.innerHTML = '<div style="text-align:center;padding:20px;color:#dc2626">Erreur de chargement.</div>';
-        }
-    }
-
-    function openContestModal(inspectionId) {
-        currentContestId = inspectionId;
-        document.getElementById('contestReason').value = '';
-        const bg = document.getElementById('contestModalBg');
-        bg.style.display = 'flex';
-    }
-
-    function closeContestModal() {
-        document.getElementById('contestModalBg').style.display = 'none';
-        currentContestId = null;
-    }
-
-    async function submitContest() {
-        if (!currentContestId) return;
-        const reason = document.getElementById('contestReason').value.trim();
-        if (!reason) { alert('Veuillez indiquer le motif de contestation.'); return; }
-
-        const btn = document.getElementById('contestSubmitBtn');
-        btn.disabled = true;
-        btn.textContent = 'Envoi...';
-
-        try {
-            const res = await fetch(API + '/api/inspections/' + currentContestId + '/contest', {
-                method: 'POST',
-                headers: { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' },
-                body: JSON.stringify({ reason: reason })
-            });
-            const data = await res.json();
-            if (res.ok) {
-                closeContestModal();
-                loadEdlList();
-                alert('Contestation enregistrée. Notre équipe va examiner votre demande.');
-            } else {
-                alert(data.error || 'Erreur lors de la contestation.');
-            }
-        } catch (e) {
-            alert('Erreur réseau.');
-        } finally {
-            btn.disabled = false;
-            btn.textContent = 'Envoyer la contestation';
         }
     }
 
