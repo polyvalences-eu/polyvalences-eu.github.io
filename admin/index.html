@@ -2566,14 +2566,14 @@
                     </div>
                     <div class="user-info">
                         <div class="user-name">
-                            ${isDraft ? 'Facture à émettre' : inv.invoice_number}
+                            ${isDraft ? 'Facture à émettre' : edlEsc(inv.invoice_number)}
                             <span class="type-badge" style="background:${stBg}; color:${stColor};">${stLabel}</span>
                             ${inv.is_free ? '<span class="type-badge" style="background:#eff6ff; color:#1d4ed8;">Sans compte</span>' : ''}
                         </div>
                         <div class="user-email">${edlEsc(inv.client_name || '—')}${inv.client_email ? ' · ' + edlEsc(inv.client_email) : ''}</div>
                         <div class="user-details">
                             <span><i class="fas fa-calendar"></i> Échéance : ${dueStr}</span>
-                            ${inv.notes ? '<span><i class="fas fa-link"></i> ' + inv.notes.substring(0, 50) + '</span>' : ''}
+                            ${inv.notes ? '<span><i class="fas fa-link"></i> ' + edlEsc(inv.notes.substring(0, 50)) + '</span>' : ''}
                             ${reminderInfo}
                         </div>
                     </div>
@@ -2635,7 +2635,7 @@
 
                 <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; margin-bottom:24px;">
                     <div>
-                        <div style="font-size:22px; font-weight:800; color:var(--navy);">${inv.is_draft ? 'Facture à émettre' : inv.invoice_number}</div>
+                        <div style="font-size:22px; font-weight:800; color:var(--navy);">${inv.is_draft ? 'Facture à émettre' : edlEsc(inv.invoice_number)}</div>
                         <div style="font-size:13px; color:var(--slate-500);">${inv.is_draft ? 'Datée du' : 'Émise le'} ${inv.issued_at ? inv.issued_at.split('-').reverse().join('/') : '—'}</div>
                     </div>
                     <div style="text-align:right;">
@@ -2646,10 +2646,10 @@
 
                 <div style="padding:16px 18px; background:var(--slate-50); border-radius:10px; margin-bottom:20px;">
                     <div style="font-size:11px; font-weight:700; color:var(--slate-400); text-transform:uppercase; margin-bottom:6px;">Client</div>
-                    <div style="font-size:15px; font-weight:700; color:var(--slate-900);">${inv.client_name || '—'}</div>
-                    ${inv.client_email ? '<div style="font-size:13px; color:var(--slate-500);">' + inv.client_email + '</div>' : ''}
-                    ${inv.client_siret ? '<div style="font-size:12px; color:var(--slate-400); margin-top:4px;">SIRET : ' + inv.client_siret + '</div>' : ''}
-                    ${inv.client_ref ? '<div style="font-size:12px; color:var(--blue); margin-top:4px; font-weight:600;"><i class="fas fa-tag" style="margin-right:4px;"></i>Réf. comptable : ' + inv.client_ref + '</div>' : ''}
+                    <div style="font-size:15px; font-weight:700; color:var(--slate-900);">${edlEsc(inv.client_name || '—')}</div>
+                    ${inv.client_email ? '<div style="font-size:13px; color:var(--slate-500);">' + edlEsc(inv.client_email) + '</div>' : ''}
+                    ${inv.client_siret ? '<div style="font-size:12px; color:var(--slate-400); margin-top:4px;">SIRET : ' + edlEsc(inv.client_siret) + '</div>' : ''}
+                    ${inv.client_ref ? '<div style="font-size:12px; color:var(--blue); margin-top:4px; font-weight:600;"><i class="fas fa-tag" style="margin-right:4px;"></i>Réf. comptable : ' + edlEsc(inv.client_ref) + '</div>' : ''}
                 </div>
 
                 <table style="width:100%; border-collapse:collapse; margin-bottom:20px; font-size:13px;">
@@ -2666,11 +2666,11 @@
                         ${lines.map(l => `
                         <tr style="border-bottom:1px solid var(--slate-100);">
                             <td style="padding:10px 12px;">
-                                <div style="font-weight:600; color:var(--slate-800);">${l.description}</div>
-                                ${l.sub_description ? '<div style="font-size:12px; color:var(--blue);">' + l.sub_description + '</div>' : ''}
+                                <div style="font-weight:600; color:var(--slate-800);">${edlEsc(l.description)}</div>
+                                ${l.sub_description ? '<div style="font-size:12px; color:var(--blue);">' + edlEsc(l.sub_description) + '</div>' : ''}
                             </td>
                             <td style="padding:10px 12px; text-align:center;">${l.quantity}</td>
-                            <td style="padding:10px 12px; text-align:center; color:var(--slate-500);">${unitLabels[l.unit] || l.unit}</td>
+                            <td style="padding:10px 12px; text-align:center; color:var(--slate-500);">${unitLabels[l.unit] || edlEsc(l.unit)}</td>
                             <td style="padding:10px 12px; text-align:right;">${l.unit_price.toLocaleString('fr-FR', {minimumFractionDigits: 2})} €</td>
                             <td style="padding:10px 12px; text-align:right; font-weight:700;">${l.amount_ht.toLocaleString('fr-FR', {minimumFractionDigits: 2})} €</td>
                         </tr>`).join('')}
@@ -2688,14 +2688,14 @@
                             const discountAmount = inv.discount_type === 'percent' ? inv.total_ht * inv.discount_value / 100 : inv.discount_value;
                             const netAfterDiscount = inv.total_ht - discountAmount;
                             return '<div style="display:flex; justify-content:space-between; padding:6px 0; color:var(--emerald); font-size:13px;"><span>Remise commerciale (' + discountLabel + ')</span><span>-' + discountAmount.toLocaleString('fr-FR', {minimumFractionDigits: 2}) + ' €</span></div>' +
-                                (inv.discount_reason ? '<div style="font-size:11px; color:var(--slate-400); padding:0 0 4px 0;">' + inv.discount_reason + '</div>' : '') +
+                                (inv.discount_reason ? '<div style="font-size:11px; color:var(--slate-400); padding:0 0 4px 0;">' + edlEsc(inv.discount_reason) + '</div>' : '') +
                                 '<div style="display:flex; justify-content:space-between; padding:6px 0; border-top:1px dashed var(--slate-200);"><span style="font-size:15px; font-weight:800;">Net après remise</span><span style="font-size:15px; font-weight:800; color:var(--emerald);">' + netAfterDiscount.toLocaleString('fr-FR', {minimumFractionDigits: 2}) + ' €</span></div>';
                         })() : ''}
                         <div style="font-size:11px; color:var(--slate-400); text-align:right; margin-top:4px; font-style:italic;">TVA non applicable — art. 293 B du CGI</div>
                     </div>
                 </div>
 
-                ${inv.notes ? '<div style="padding:12px 16px; background:var(--slate-50); border-radius:10px; margin-bottom:20px; font-size:13px; color:var(--slate-600);"><i class="fas fa-info-circle" style="margin-right:6px; color:var(--slate-400);"></i>' + inv.notes + '</div>' : ''}
+                ${inv.notes ? '<div style="padding:12px 16px; background:var(--slate-50); border-radius:10px; margin-bottom:20px; font-size:13px; color:var(--slate-600);"><i class="fas fa-info-circle" style="margin-right:6px; color:var(--slate-400);"></i>' + edlEsc(inv.notes) + '</div>' : ''}
 
                 <div style="margin-bottom:20px;">
                     <button onclick="printAdminInvoice(${inv.id})" style="background:var(--navy); color:white; border:none; padding:12px 24px; border-radius:10px; font-size:14px; font-weight:700; cursor:pointer; font-family:'DM Sans',sans-serif; display:inline-flex; align-items:center; gap:8px;">
@@ -2744,7 +2744,7 @@
                             <option value="fixed" ${inv.discount_type === 'fixed' ? 'selected' : ''}>Montant fixe (€)</option>
                         </select>
                         <input type="number" id="discountValue_${inv.id}" placeholder="Valeur" step="0.01" min="0" value="${inv.discount_value || ''}" style="width:80px; padding:8px 12px; border:1px solid var(--slate-200); border-radius:8px; font-size:13px; ${!inv.discount_type ? 'display:none' : ''}">
-                        <input type="text" id="discountReason_${inv.id}" placeholder="Motif (optionnel)" value="${inv.discount_reason || ''}" style="flex:1; min-width:120px; padding:8px 12px; border:1px solid var(--slate-200); border-radius:8px; font-size:13px; ${!inv.discount_type ? 'display:none' : ''}">
+                        <input type="text" id="discountReason_${inv.id}" placeholder="Motif (optionnel)" value="${edlEsc(inv.discount_reason || '')}" style="flex:1; min-width:120px; padding:8px 12px; border:1px solid var(--slate-200); border-radius:8px; font-size:13px; ${!inv.discount_type ? 'display:none' : ''}">
                         <button onclick="saveInvoiceDiscount(${inv.id})" id="btnDiscount_${inv.id}" style="padding:8px 16px; background:var(--emerald); color:white; border:none; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif;">
                             <i class="fas fa-save"></i> Sauvegarder
                         </button>
@@ -2871,7 +2871,19 @@
     async function printAdminInvoice(invoiceId) {
         const knownInv = adminInvoicesData.find(i => i.id === invoiceId);
         if (knownInv && knownInv.is_free) {
-            window.open(API + '/api/invoices/' + invoiceId + '/view?token=' + authToken, '_blank');
+            // Le jeton de connexion passe dans un en-tête, jamais dans l'adresse de la page.
+            // L'onglet est ouvert tout de suite (sinon le navigateur le bloque), puis rempli avec la facture.
+            const win = window.open('', '_blank');
+            try {
+                const res = await fetch(API + '/api/invoices/' + invoiceId + '/view', { headers: { 'Authorization': 'Bearer ' + authToken } });
+                const blobUrl = URL.createObjectURL(new Blob([await res.text()], { type: 'text/html' }));
+                if (win) win.location.href = blobUrl;
+                else showToast('Autorisez l\'ouverture de fenêtres pour afficher la facture.', 'error');
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 120000);
+            } catch (err) {
+                if (win) win.close();
+                showToast('Erreur de connexion', 'error');
+            }
             return;
         }
         try {
