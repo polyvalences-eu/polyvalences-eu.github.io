@@ -870,11 +870,11 @@
     <!-- Modale envoi facture par email -->
     <div class="modal-overlay" id="invEmailModal">
         <div class="modal-content edl-form">
-            <h3 style="font-size:17px; font-weight:700; color:var(--navy); margin-bottom:6px;">Envoyer la facture par email</h3>
+            <h3 style="font-size:17px; font-weight:700; color:var(--navy); margin-bottom:6px;" id="invEmailTitle">Envoyer la facture par email</h3>
             <p class="edl-form-hint" id="invEmailInfo"></p>
-            <label for="invEmailTo">Adresse email du destinataire</label>
+            <label for="invEmailTo" id="invEmailLabel">Adresse email du destinataire</label>
             <input type="email" id="invEmailTo" inputmode="email" autocomplete="off" placeholder="compta@entreprise.fr">
-            <p class="edl-form-hint">Le destinataire reçoit un lien pour consulter et imprimer la facture, sans créer de compte. Le lien reste valable 30 jours.</p>
+            <p class="edl-form-hint" id="invEmailHint">Le destinataire reçoit un lien pour consulter et imprimer la facture, sans créer de compte. Le lien reste valable 30 jours.</p>
             <div class="edl-form-actions">
                 <button class="primary" id="btnSendInvEmail" onclick="submitSendInvoiceEmail()">Envoyer</button>
                 <button class="secondary" onclick="document.getElementById('invEmailModal').classList.remove('show')">Annuler</button>
@@ -2709,6 +2709,7 @@
                 html += `
                 <div style="display:flex; gap:12px; flex-wrap:wrap; padding-top:16px; border-top:1px solid var(--slate-200);">
                     <button onclick="openFreeInvoice(${inv.id})" style="${fiBtn} background:var(--navy); color:white;"><i class="fas fa-pen"></i> Modifier le brouillon</button>
+                    <button onclick="openSendInvoiceEmail(${inv.id}, true)" style="${fiBtn} background:var(--blue); color:white;"><i class="fas fa-paper-plane"></i> Envoyer un aperçu</button>
                     <button onclick="issueFreeInvoice(${inv.id})" style="${fiBtn} background:#047857; color:white;"><i class="fas fa-check"></i> Émettre la facture</button>
                     <button onclick="deleteFreeInvoiceDraft(${inv.id})" style="${fiBtn} background:none; border:1px solid #fca5a5; color:#b91c1c;"><i class="fas fa-trash"></i> Supprimer le brouillon</button>
                 </div>`;
@@ -3034,6 +3035,7 @@
     let freeInvInspectionId = null; // EDL d'origine quand on vient du bouton « Facturer »
     let freeInvLines = [];
     let sendInvId = null;
+    let sendInvPreview = false;
     const FREE_INV_UNITS = { 'forfait': 'Forfait', 'trajet': 'Trajet', 'jour': 'Jour', 'km': 'Km' };
 
     function freeInvIsoDate(d) {
@@ -3255,11 +3257,18 @@
         } catch (err) { showToast('Erreur de connexion', 'error'); }
     }
 
-    function openSendInvoiceEmail(id) {
+    // preview = true : aperçu d'un brouillon, envoyé à vous-même (aucun numéro consommé, rien n'est noté sur la facture)
+    function openSendInvoiceEmail(id, preview) {
         const inv = adminInvoicesData.find(i => i.id === id) || {};
         sendInvId = id;
-        document.getElementById('invEmailInfo').textContent = 'Facture ' + (inv.invoice_number || '') + (inv.client_name ? ' — ' + inv.client_name : '');
-        document.getElementById('invEmailTo').value = inv.client_email || (inv.is_free ? '' : (inv.email || ''));
+        sendInvPreview = !!preview;
+        document.getElementById('invEmailTitle').textContent = preview ? 'Envoyer un aperçu' : 'Envoyer la facture par email';
+        document.getElementById('invEmailLabel').textContent = preview ? 'Votre adresse email' : 'Adresse email du destinataire';
+        document.getElementById('invEmailHint').textContent = preview
+            ? 'Vous recevez le message tel que le verra votre client, marqué « Aperçu ». La facture reste en brouillon et ne reçoit pas de numéro.'
+            : 'Le destinataire reçoit un lien pour consulter et imprimer la facture, sans créer de compte. Le lien reste valable 30 jours.';
+        document.getElementById('invEmailInfo').textContent = (preview ? 'Brouillon' : 'Facture ' + (inv.invoice_number || '')) + (inv.client_name ? ' — ' + inv.client_name : '');
+        document.getElementById('invEmailTo').value = preview ? ((currentUser && currentUser.email) || '') : (inv.client_email || (inv.is_free ? '' : (inv.email || '')));
         document.getElementById('invEmailModal').classList.add('show');
         document.getElementById('invEmailTo').focus();
     }
@@ -3273,12 +3282,13 @@
             const res = await fetch(API + '/api/admin/invoices/' + sendInvId + '/send-email', {
                 method: 'POST',
                 headers: { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email })
+                body: JSON.stringify({ email, preview: sendInvPreview })
             });
             const data = await res.json().catch(() => ({}));
             if (!res.ok || !data.success) { showToast(data.error || 'Envoi impossible', 'error'); return; }
             document.getElementById('invEmailModal').classList.remove('show');
             showToast(data.message);
+            if (sendInvPreview) return;
             await loadAdminInvoices();
             openAdminInvoiceDetail(sendInvId);
         } catch (err) {
