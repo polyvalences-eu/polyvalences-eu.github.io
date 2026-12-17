@@ -4662,7 +4662,7 @@
             // Actions
             html += '<div style="display:flex;gap:10px;margin-top:16px;">';
             if (c.status === 'pending') {
-                html += '<button class="btn-action btn-action-green" onclick="updateClientStatus(' + c.id + ',\'active\')"><i class="fas fa-check"></i> Activer</button>';
+                html += '<button class="btn-action btn-action-green" onclick="updateClientStatus(' + c.id + ',\'active\',true)"><i class="fas fa-check"></i> Activer</button>';
             } else if (c.status === 'active') {
                 html += '<button class="btn-action btn-action-gray" onclick="updateClientStatus(' + c.id + ',\'suspended\')"><i class="fas fa-ban"></i> Suspendre</button>';
             } else {
@@ -4677,8 +4677,8 @@
         }
     }
 
-    async function updateClientStatus(clientId, status) {
-        if (!confirm('Confirmer le changement de statut ?')) return;
+    async function updateClientStatus(clientId, status, welcome) {
+        if (!confirm(welcome ? 'Activer ce compte ? Le mail de bienvenue sera envoyé au client.' : 'Confirmer le changement de statut ?')) return;
         try {
             const res = await fetch(API + '/api/admin/clients/' + clientId, {
                 method: 'PUT',
@@ -4687,7 +4687,7 @@
             });
             const data = await res.json();
             if (res.ok && data.success) {
-                showToast(data.message);
+                showToast(data.message, data.email_sent === false ? 'error' : undefined);
                 loadAdminClients();
                 openClientDetail(clientId);
             } else showToast(data.error || 'Erreur', 'error');
