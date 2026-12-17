@@ -1820,7 +1820,7 @@
             currentUser = data.user;
             localStorage.setItem('pv_token', authToken);
             closeAuth();
-            window.location.href = '/espace/';
+            window.location.href = (data.user && data.user.role === 'admin') ? '/admin/' : '/espace/';
 
         } catch (err) {
             showAuthError('loginError', 'Impossible de contacter le serveur. Réessayez.');

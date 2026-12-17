@@ -100,6 +100,21 @@
         }
 
         /* ===== ACCESS DENIED ===== */
+        .admin-login { max-width: 340px; margin: 0 auto 20px; text-align: left; }
+        .admin-login label { display: block; font-size: 13px; font-weight: 600; color: var(--slate-700); margin: 14px 0 6px; }
+        .admin-login input {
+            width: 100%; padding: 14px; font-size: 16px; font-family: inherit;
+            border: 1px solid var(--slate-300); border-radius: 10px; background: white; color: var(--navy);
+        }
+        .admin-login input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+        .admin-login button {
+            width: 100%; margin-top: 20px; padding: 15px; font-size: 16px; font-weight: 600; font-family: inherit;
+            background: var(--navy); color: white; border: none; border-radius: 10px; cursor: pointer;
+        }
+        .admin-login button:disabled { opacity: .6; cursor: default; }
+        .admin-login-error { margin-top: 14px; padding: 12px; font-size: 14px; color: #b91c1c; background: #fef2f2; border: 1px solid #fca5a5; border-radius: 10px; }
+        .access-denied a.admin-login-back { background: none; color: var(--slate-500); padding: 8px; font-weight: 500; }
+        .access-denied a.admin-login-back i { font-size: inherit; color: inherit; margin: 0; }
         .access-denied {
             text-align: center; padding: 80px 24px;
         }
@@ -579,9 +594,17 @@
 <!-- ACCESS DENIED (hidden by default) -->
 <div class="access-denied" id="accessDenied" style="display:none">
     <i class="fas fa-lock"></i>
-    <h2>Accès refusé</h2>
-    <p>Cette page est réservée aux administrateurs PolyValences.</p>
-    <a href="../"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
+    <h2>Administration PolyValences</h2>
+    <p id="accessMsg">Connectez-vous pour ouvrir l'administration.</p>
+    <form class="admin-login" id="adminLoginForm" onsubmit="adminLogin(event)">
+        <label for="adminLoginEmail">Email</label>
+        <input type="email" id="adminLoginEmail" name="email" autocomplete="username" inputmode="email" required>
+        <label for="adminLoginPassword">Mot de passe</label>
+        <input type="password" id="adminLoginPassword" name="password" autocomplete="current-password" required>
+        <div class="admin-login-error" id="adminLoginError" role="alert" style="display:none"></div>
+        <button type="submit" id="adminLoginBtn">Se connecter</button>
+    </form>
+    <a href="../" class="admin-login-back"><i class="fas fa-arrow-left"></i> Retour à l'accueil</a>
 </div>
 
 <!-- LOADING -->
@@ -1505,12 +1528,17 @@
             const res = await fetch(API + '/api/auth/me', {
                 headers: { 'Authorization': 'Bearer ' + authToken }
             });
-            if (!res.ok) { showAccessDenied(); return; }
+            if (!res.ok) {
+                localStorage.removeItem('pv_token');
+                authToken = null;
+                showAccessDenied('Votre session a expiré. Reconnectez-vous.');
+                return;
+            }
             const data = await res.json();
             currentUser = data.user;
 
             if (currentUser.role !== 'admin') {
-                showAccessDenied();
+                showAccessDenied('Le compte connecté n\'est pas administrateur. Connectez-vous avec le compte administrateur.');
                 return;
             }
 
@@ -1526,13 +1554,50 @@
 
         } catch (err) {
             console.error('Admin check failed:', err);
-            showAccessDenied();
+            showAccessDenied('Impossible de contacter le serveur. Vérifiez la connexion et réessayez.');
         }
     }
 
-    function showAccessDenied() {
+    function showAccessDenied(message) {
         document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('adminMain').style.display = 'none';
         document.getElementById('accessDenied').style.display = '';
+        if (message) document.getElementById('accessMsg').textContent = message;
+    }
+
+    // Connexion directe depuis /admin/ (évite le détour par la page d'accueil)
+    async function adminLogin(e) {
+        e.preventDefault();
+        const btn = document.getElementById('adminLoginBtn');
+        const errBox = document.getElementById('adminLoginError');
+        const showErr = msg => { errBox.textContent = msg; errBox.style.display = ''; };
+        errBox.style.display = 'none';
+        btn.disabled = true;
+        btn.textContent = 'Connexion…';
+        try {
+            const res = await fetch(API + '/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: document.getElementById('adminLoginEmail').value.trim(),
+                    password: document.getElementById('adminLoginPassword').value
+                })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) { showErr(data.error || 'Email ou mot de passe incorrect.'); return; }
+            if (!data.user || data.user.role !== 'admin') { showErr('Ce compte n\'est pas administrateur.'); return; }
+            authToken = data.token;
+            localStorage.setItem('pv_token', authToken);
+            document.getElementById('adminLoginPassword').value = '';
+            document.getElementById('accessDenied').style.display = 'none';
+            document.getElementById('loadingState').style.display = '';
+            await checkAdmin();
+        } catch (err) {
+            showErr('Impossible de contacter le serveur. Vérifiez la connexion et réessayez.');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = 'Se connecter';
+        }
     }
 
     // ===== DASHBOARD (Sprint I) =====
