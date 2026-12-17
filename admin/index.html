@@ -354,6 +354,10 @@
         .search-input:focus { border-color:var(--blue); }
 
         /* ===== DATA TABLE ===== */
+        .presence { display:flex; align-items:center; gap:6px; margin-top:3px; font-size:12px; font-weight:500; color:var(--slate-500); white-space:nowrap; }
+        .presence-dot { width:8px; height:8px; border-radius:50%; background:var(--slate-300, #cbd5e1); flex-shrink:0; }
+        .presence-on { color:#047857; font-weight:700; }
+        .presence-on .presence-dot { background:#10b981; box-shadow:0 0 0 3px rgba(16,185,129,0.2); }
         .data-table { width:100%; border-collapse:collapse; font-size:13px; }
         .data-table thead th {
             padding:12px 14px; text-align:left; font-size:11px; font-weight:700;
@@ -4083,6 +4087,7 @@
         }
 
         tbody.innerHTML = filtered.map(c => {
+            const presence = clientPresenceHtml(c);
             const stBadge = c.status === 'active' ? 'badge-green' : c.status === 'pending' ? 'badge-orange' : 'badge-red';
             const stLabel = c.status === 'active' ? 'Actif' : c.status === 'pending' ? 'En attente' : 'Suspendu';
             const typeBadge = c.account_type === 'pro' ? '<span class="badge badge-blue">Pro</span>' : '<span class="badge badge-gray">Part.</span>';
@@ -4091,7 +4096,7 @@
                 : '<button class="btn-action btn-action-gray" onclick="event.stopPropagation();openClientDetail(' + c.id + ')"><i class="fas fa-eye"></i> Fiche</button>';
 
             return `<tr onclick="openClientDetail(${c.id})">
-                <td><strong>${c.first_name} ${c.last_name}</strong></td>
+                <td><strong>${c.first_name} ${c.last_name}</strong>${presence}</td>
                 <td>${typeBadge}</td>
                 <td>${c.company_name || '—'}</td>
                 <td style="font-size:12px;">${c.email}</td>
@@ -4101,6 +4106,19 @@
                 <td>${actionHtml}</td>
             </tr>`;
         }).join('');
+    }
+
+    // Pastille de présence : verte si le client a été actif sur le site dans les 5 dernières minutes.
+    function clientPresenceHtml(c) {
+        const s = c.seen_ago_s;
+        if (s === null || s === undefined) return '<div class="presence">Jamais connecté</div>';
+        if (s < 300) return '<div class="presence presence-on"><span class="presence-dot"></span>En ligne</div>';
+        let ago;
+        if (s < 3600) ago = 'il y a ' + Math.max(1, Math.floor(s / 60)) + ' min';
+        else if (s < 86400) ago = 'il y a ' + Math.floor(s / 3600) + ' h';
+        else if (s < 86400 * 30) ago = 'il y a ' + Math.floor(s / 86400) + ' j';
+        else ago = 'le ' + new Date(Date.now() - s * 1000).toLocaleDateString('fr-FR');
+        return '<div class="presence"><span class="presence-dot"></span>Vu ' + ago + '</div>';
     }
 
     async function loadAdminClients() {
