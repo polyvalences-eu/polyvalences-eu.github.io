@@ -1157,7 +1157,7 @@
         <!-- ÉTATS DES LIEUX (EDL) -->
         <div class="section-card" id="section-edl">
             <h2>États des lieux</h2>
-            <p class="subtitle">Consultez les états des lieux de vos véhicules. Vous disposez de 2h pour contester un EDL.</p>
+            <p class="subtitle">Consultez les états des lieux de vos véhicules.</p>
             <div id="edlList" style="margin-top:16px">
                 <div style="text-align:center; padding:40px; color:var(--slate-400);">
                     <i class="fas fa-spinner fa-spin" style="font-size:24px; margin-bottom:12px; display:block;"></i>
@@ -1169,8 +1169,7 @@
         <!-- MODALE CONTESTATION EDL -->
         <div id="contestModalBg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center">
             <div style="background:white;border-radius:16px;padding:28px 24px;max-width:480px;width:90%;max-height:80vh;overflow-y:auto">
-                <h3 style="font-size:18px;font-weight:700;margin-bottom:4px">Contester cet état des lieux</h3>
-                <p style="font-size:13px;color:var(--slate-500);margin-bottom:20px">Vous disposez de 2 heures après la réalisation pour contester.</p>
+                <h3 style="font-size:18px;font-weight:700;margin-bottom:20px">Contester cet état des lieux</h3>
                 <div style="margin-bottom:14px">
                     <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Motif de la contestation</label>
                     <textarea id="contestReason" rows="4" style="width:100%;padding:10px;border:1px solid var(--slate-200);border-radius:8px;font-size:14px;font-family:inherit;box-sizing:border-box" placeholder="Décrivez le problème constaté..."></textarea>
@@ -3810,8 +3809,8 @@ async function signCharter() {
                     statusBadge = '<span style="background:var(--slate-100);color:var(--slate-500);padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700">' + (edl.status || 'Brouillon') + '</span>';
                 }
 
-                // Vérifier si contestation possible (< 2h et statut signed/signed_absent et pas déjà contesté)
-                const canContest = !edl.contested && (edl.status === 'signed' || edl.status === 'signed_absent') && edl.created_at && (Date.now() - new Date(edl.created_at + 'Z').getTime() < 2 * 60 * 60 * 1000);
+                // Contestation possible : statut signed/signed_absent et pas déjà contesté (plus de délai)
+                const canContest = !edl.contested && (edl.status === 'signed' || edl.status === 'signed_absent');
 
                 html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:16px;border:1px solid var(--slate-100);border-radius:12px;margin-bottom:10px;background:white">';
                 html += '<div>';
