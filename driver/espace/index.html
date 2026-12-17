@@ -1222,7 +1222,7 @@
 
         <div style="font-size:11px;color:var(--slate-500);text-align:center;margin-bottom:16px">
             1-Pare-choc AV &bull; 2-Aile AVG &bull; 3-Porte AVG &bull; 4-Aile ARG &bull; 5-Pare-choc AR &bull; 6-Aile ARD<br>
-            7-Porte ARD &bull; 8-Aile AVD &bull; 9-Capot &bull; 10-Toit &bull; 11-Hayon/Coffre &bull; 12-Pare-brise
+            7-Porte AVD &bull; 8-Aile AVD &bull; 9-Capot &bull; 10-Toit &bull; 11-Hayon/Coffre &bull; 12-Pare-brise
         </div>
 
         <div id="damagesSummary" style="margin-bottom:16px"></div>
@@ -2922,7 +2922,7 @@
     // ===== EDL WIZARD =====
     const ZONE_NAMES = {
         1: 'Pare-choc AV', 2: 'Aile AVG', 3: 'Porte AVG', 4: 'Aile ARG',
-        5: 'Pare-choc AR', 6: 'Aile ARD', 7: 'Porte ARD', 8: 'Aile AVD',
+        5: 'Pare-choc AR', 6: 'Aile ARD', 7: 'Porte AVD', 8: 'Aile AVD',
         9: 'Capot', 10: 'Toit', 11: 'Hayon/Coffre', 12: 'Pare-brise'
     };
 
@@ -3074,13 +3074,9 @@
         document.getElementById('edlOverlay').classList.add('active');
         document.body.style.overflow = 'hidden';
 
-        // Init signature canvases (wait for layout)
-        requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                initSigCanvas('sigDriver');
-                initSigCanvas('sigClient');
-            });
-        });
+        // Signatures remises à zéro ; les canvas sont dimensionnés à l'affichage de l'étape 3
+        clearSig('sigDriver');
+        clearSig('sigClient');
     }
 
     function closeEDL() {
@@ -3109,7 +3105,10 @@
             nextBtn.innerHTML = 'Suivant <i class="fas fa-arrow-right"></i>';
             nextBtn.onclick = edlNext;
         }
+        // C'est l'overlay qui défile, pas la fenêtre
+        document.getElementById('edlOverlay').scrollTop = 0;
         window.scrollTo(0, 0);
+        if (step === 3) requestAnimationFrame(() => { initSigCanvas('sigDriver'); initSigCanvas('sigClient'); });
     }
 
     function edlNext() {
@@ -3140,7 +3139,8 @@
 
     function selectFuel(level) {
         edlFuelLevel = level;
-        document.querySelectorAll('.fuel-btn').forEach(b => {
+        // Uniquement les boutons carburant (les boutons météo partagent la même classe)
+        document.querySelectorAll('.fuel-btns:not(#weatherBtns) .fuel-btn').forEach(b => {
             b.classList.toggle('selected', b.textContent.trim() === (level === 'full' ? 'Plein' : level));
         });
     }
@@ -3257,32 +3257,37 @@
     function initSigCanvas(canvasId) {
         const canvas = document.getElementById(canvasId);
         if (!canvas) return;
-        const wrap = canvas.parentElement;
-        canvas.width = wrap.clientWidth - 4;
-        canvas.height = Math.max(120, wrap.clientHeight || 160);
         const ctx = canvas.getContext('2d');
+        if (canvasId === 'sigDriver') { sigDriverCanvas = canvas; sigDriverCtx = ctx; }
+        else { sigClientCanvas = canvas; sigClientCtx = ctx; }
+
+        // Le canvas doit avoir la taille réellement affichée, sinon le trait est décalé par rapport au doigt.
+        // On ne redimensionne que s'il est visible et vide (redimensionner efface le tracé).
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width >= 10) {
+            const w = Math.round(rect.width), h = Math.round(rect.height) || 160;
+            if ((canvas.width !== w || canvas.height !== h) && isCanvasBlank(canvas)) { canvas.width = w; canvas.height = h; }
+        }
         ctx.lineWidth = 2.5;
         ctx.lineCap = 'round';
         ctx.strokeStyle = '#0b1a2e';
 
-        if (canvasId === 'sigDriver') { sigDriverCanvas = canvas; sigDriverCtx = ctx; }
-        else { sigClientCanvas = canvas; sigClientCtx = ctx; }
-
+        if (canvas._sigBound) return;
+        canvas._sigBound = true;
         let drawing = false;
         let lastX, lastY;
 
         function getPos(e) {
-            const rect = canvas.getBoundingClientRect();
+            const r = canvas.getBoundingClientRect();
             const touch = e.touches ? e.touches[0] : e;
-            return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+            return { x: (touch.clientX - r.left) * canvas.width / r.width, y: (touch.clientY - r.top) * canvas.height / r.height };
         }
+        function draw(p) { ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke(); lastX = p.x; lastY = p.y; }
 
         canvas.addEventListener('mousedown', e => { drawing = true; const p = getPos(e); lastX = p.x; lastY = p.y; });
         canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = getPos(e); lastX = p.x; lastY = p.y; }, { passive: false });
-
-        canvas.addEventListener('mousemove', e => { if (!drawing) return; const p = getPos(e); ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke(); lastX = p.x; lastY = p.y; });
-        canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; const p = getPos(e); ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke(); lastX = p.x; lastY = p.y; }, { passive: false });
-
+        canvas.addEventListener('mousemove', e => { if (!drawing) return; draw(getPos(e)); });
+        canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; draw(getPos(e)); }, { passive: false });
         canvas.addEventListener('mouseup', () => { drawing = false; });
         canvas.addEventListener('touchend', () => { drawing = false; });
         canvas.addEventListener('mouseleave', () => { drawing = false; });
@@ -3306,6 +3311,7 @@
         const absent = document.getElementById('edlClientAbsent').checked;
         document.getElementById('clientSigSection').style.display = absent ? 'none' : '';
         document.getElementById('absentReasonSection').style.display = absent ? '' : 'none';
+        if (!absent) initSigCanvas('sigClient');
     }
 
     // --- Soumission ---
@@ -3404,6 +3410,25 @@
             }
             if (uploadFailed) { submitBtn.disabled = false; submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Valider et Signer'; return; }
 
+            // 2b. Photo du compteur
+            let mileagePhotoKey = null;
+            if (edlMileagePhotoFile) {
+                try {
+                    const fd = new FormData();
+                    if (edlInspectionId) fd.append('inspection_id', edlInspectionId);
+                    else fd.append('mission_id', edlMissionId);
+                    fd.append('type', edlType);
+                    fd.append('category', 'mileage');
+                    fd.append('file', edlMileagePhotoFile);
+                    const res = await fetch(API + '/api/inspections/upload', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token }, body: fd });
+                    if (res.ok) { const data = await res.json(); mileagePhotoKey = data.key; }
+                    else { showToast('La photo du compteur n\'a pas pu être envoyée. Réessayez.', 'error'); uploadFailed = true; }
+                } catch (uploadErr) {
+                    showToast('Erreur réseau pendant l\'envoi de la photo du compteur.', 'error'); uploadFailed = true;
+                }
+            }
+            if (uploadFailed) { submitBtn.disabled = false; submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Valider et Signer'; return; }
+
             // 3. Préparer les signatures base64
             const sigDriverData = sigDriverCanvas.toDataURL('image/png');
             const sigClientData = absent ? null : sigClientCanvas.toDataURL('image/png');
@@ -3438,7 +3463,7 @@
                     photo: d.photoKey
                 })),
                 observations: document.getElementById('edlObservations').value || null,
-                photos: [],
+                photos: mileagePhotoKey ? [{ type: 'mileage', key: mileagePhotoKey }] : [],
                 global_photos: Object.values(edlGlobalKeys).filter(Boolean),
                 client_absent: absent,
                 absent_reason: absent ? document.getElementById('edlAbsentReason').value.trim() : null,

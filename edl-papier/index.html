@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>État des lieux véhicule — fiche papier — PolyValences</title>
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --ink: #0b1a2e;
+        --ink-soft: #3b4a5e;
+        --rule: #8a97a8;
+        --rule-light: #c5cdd8;
+        --tint: #eef2f7;
+        --blue: #1d4f91;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+        font-family: 'DM Sans', 'Segoe UI', Arial, sans-serif;
+        color: var(--ink); background: #dfe4ea; font-size: 9.2pt; line-height: 1.25;
+    }
+    ::selection { background: var(--blue); color: #fff; }
+
+    /* Barre écran (jamais imprimée) */
+    .screen-bar {
+        position: sticky; top: 0; z-index: 10; background: var(--ink); color: #fff;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        padding: 12px 18px; font-size: 14px;
+    }
+    .screen-bar p { max-width: 62ch; color: #d5dce6; font-size: 13px; }
+    .screen-bar strong { color: #fff; }
+    .screen-bar button {
+        font: inherit; font-weight: 700; font-size: 15px; color: var(--ink); background: #fff;
+        border: none; border-radius: 8px; padding: 12px 20px; cursor: pointer;
+    }
+    .screen-bar button:focus-visible { outline: 3px solid #7fb0ee; outline-offset: 2px; }
+
+    /* Feuille A4 : 210 x 297 mm, marges 10 mm */
+    .sheet {
+        width: 210mm; height: 297mm; padding: 10mm; margin: 8mm auto; background: #fff;
+        box-shadow: 0 2px 4px rgba(11,26,46,.10), 0 12px 32px rgba(11,26,46,.14);
+        display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    /* En-tête */
+    .head { display: flex; align-items: center; gap: 5mm; padding-bottom: 3mm; border-bottom: 0.6mm solid var(--ink); }
+    .head img { width: 21mm; height: 21mm; object-fit: contain; flex: none; }
+    .head-title { flex: 1; }
+    .head-title h1 { font-size: 19pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+    .head-title p { font-size: 8.6pt; color: var(--ink-soft); margin-top: 1.2mm; white-space: nowrap; }
+    .head-meta { flex: none; width: 58mm; font-size: 8.6pt; }
+    .head-meta .type { display: flex; gap: 5mm; font-weight: 700; font-size: 10.5pt; margin-bottom: 2.2mm; }
+    .head.compact { padding-bottom: 2.2mm; }
+    .head.compact img { width: 12mm; height: 12mm; }
+    .head.compact h1 { font-size: 13pt; }
+
+    /* Briques */
+    .box { display: inline-block; width: 3.3mm; height: 3.3mm; border: 0.3mm solid var(--ink); border-radius: 0.5mm; vertical-align: -0.6mm; margin-right: 1.3mm; background: #fff; flex: none; }
+    .opt { white-space: nowrap; margin-right: 3.6mm; }
+    .opt:last-child { margin-right: 0; }
+    .line { display: flex; align-items: flex-end; gap: 1.6mm; min-height: 7.4mm; }
+    .line > .lab { flex: none; color: var(--ink-soft); font-weight: 500; }
+    .line > .fill { flex: 1; border-bottom: 0.25mm solid var(--rule); height: 6.2mm; min-width: 8mm; }
+    .line > .unit { flex: none; color: var(--ink-soft); }
+    .row { display: flex; gap: 5mm; }
+    .row > * { flex: 1; min-width: 0; }
+
+    h2 {
+        font-size: 8.4pt; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+        color: #fff; background: var(--ink); padding: 1.1mm 2.4mm; margin: 3.6mm 0 1.6mm; border-radius: 0.8mm;
+    }
+    h2 small { font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 8pt; color: #cfd8e3; margin-left: 2mm; }
+    .card { border: 0.25mm solid var(--rule-light); border-radius: 1.2mm; padding: 1.6mm 2.6mm 2.4mm; }
+    .card h3 { font-size: 9pt; font-weight: 700; margin-bottom: 0.4mm; }
+    .card h3 span { font-weight: 500; color: var(--ink-soft); }
+
+    .plate {
+        flex: none; width: 62mm; height: 14.5mm; border: 0.5mm solid var(--ink); border-radius: 1.5mm;
+        position: relative; background: #fff;
+    }
+    .plate::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6mm; background: var(--blue); border-radius: 1mm 0 0 1mm; }
+    .plate span { position: absolute; left: 8mm; top: 0.8mm; font-size: 6.6pt; color: var(--ink-soft); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    .checks { display: flex; flex-wrap: wrap; align-items: center; row-gap: 1.6mm; min-height: 6.6mm; }
+    .checks > .lab { color: var(--ink-soft); font-weight: 500; margin-right: 2.4mm; flex: none; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+    th { font-size: 7.4pt; font-weight: 600; color: var(--ink-soft); text-align: center; padding: 0.6mm 1mm 1mm; letter-spacing: 0.03em; text-transform: uppercase; }
+    th:first-child { text-align: left; }
+    td { border-top: 0.2mm solid var(--rule-light); padding: 0 1mm; height: 7.3mm; vertical-align: middle; }
+    td:first-child { white-space: nowrap; }
+    td.c { text-align: center; width: 13mm; }
+    td.c .box { margin-right: 0; }
+    td.note { width: 27mm; border-left: 0.2mm solid var(--rule-light); font-size: 7.6pt; color: var(--ink-soft); white-space: nowrap; }
+    td.note .box { width: 2.8mm; height: 2.8mm; margin-right: 0.8mm; }
+    td.sub { font-size: 7.6pt; color: var(--ink-soft); }
+
+    .state td:first-child { width: 62mm; font-weight: 500; }
+    .state td { height: 7.6mm; }
+
+    /* Page 2 : dommages */
+    .damage { display: flex; gap: 5mm; align-items: stretch; }
+    .diagram { flex: none; width: 66mm; border: 0.25mm solid var(--rule-light); border-radius: 1.2mm; padding: 1.5mm 1.5mm 1mm; text-align: center; }
+    .diagram svg { width: 100%; height: auto; display: block; }
+    .diagram p { font-size: 7.6pt; color: var(--ink-soft); margin-top: 0.6mm; }
+    .damage-side { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .legend { display: grid; grid-template-columns: repeat(3, auto); column-gap: 3mm; row-gap: 0.6mm; font-size: 8.2pt; margin-bottom: 2mm; }
+    .legend b { display: inline-block; width: 4.6mm; font-weight: 700; }
+    .codes { font-size: 8.4pt; padding: 1.3mm 2.4mm; background: var(--tint); border-radius: 1mm; margin-bottom: 1.6mm; }
+    .codes b { font-weight: 700; }
+    .dmg th, .dmg td { border: 0.2mm solid var(--rule); }
+    .dmg th { background: var(--tint); padding: 1mm; }
+    .dmg td { height: 7.1mm; }
+    .dmg .n { width: 9mm; } .dmg .z { width: 15mm; } .dmg .t { width: 15mm; } .dmg .p { width: 13mm; }
+    .none { margin-top: 2mm; font-weight: 600; }
+
+    .lines .fill-row { border-bottom: 0.25mm solid var(--rule); height: 7mm; }
+
+    .sign { display: flex; gap: 5mm; }
+    .sign .card { flex: 1; padding-bottom: 2mm; }
+    .sign .pad { height: 23mm; border: 0.25mm dashed var(--rule); border-radius: 1mm; margin-top: 1.8mm; position: relative; }
+    .sign .pad span { position: absolute; left: 2mm; top: 1.2mm; font-size: 7.6pt; color: var(--ink-soft); }
+
+    .notice { margin: 2.4mm 0 2mm; font-size: 8pt; color: var(--ink-soft); line-height: 1.35; }
+
+    .foot {
+        margin-top: auto; padding-top: 2mm; border-top: 0.25mm solid var(--rule-light);
+        display: flex; justify-content: space-between; gap: 4mm; font-size: 7.4pt; color: var(--ink-soft);
+    }
+    .foot b { color: var(--ink); font-weight: 700; }
+
+    @page { size: A4; margin: 0; }
+    @media print {
+        body { background: #fff; }
+        .screen-bar { display: none; }
+        .sheet { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+        .sheet:last-child { page-break-after: auto; break-after: auto; }
+    }
+    @media screen and (max-width: 820px) {
+        /* Sur téléphone, la feuille reste à l'échelle A4 : on la fait défiler horizontalement */
+        body { overflow-x: auto; }
+        .sheet { margin: 4mm; }
+    }
+</style>
+</head>
+<body>
+
+<div class="screen-bar">
+    <p><strong>Fiche papier d'état des lieux.</strong> À imprimer recto verso en A4, échelle 100 %. Elle fonctionne sans connexion : enregistrez-la en PDF pour l'avoir toujours sous la main.</p>
+    <button type="button" onclick="window.print()">Imprimer ou enregistrer en PDF</button>
+</div>
+
+<!-- ================= RECTO ================= -->
+<section class="sheet">
+    <header class="head">
+        <img src="../images/logo-polyvalences.png" alt="PolyValences">
+        <div class="head-title">
+            <h1>État des lieux véhicule</h1>
+            <p>Convoyage automobile depuis 2009<br>polyvalences.eu · contact@polyvalences.eu</p>
+        </div>
+        <div class="head-meta">
+            <div class="type"><span><i class="box"></i>Départ</span><span><i class="box"></i>Arrivée</span></div>
+            <div class="line"><span class="lab">Dossier n°</span><span class="fill"></span></div>
+        </div>
+    </header>
+
+    <div class="row" style="margin-top:2.4mm">
+        <div class="line" style="flex:1.1"><span class="lab">Date</span><span class="fill"></span></div>
+        <div class="line" style="flex:.8"><span class="lab">Heure</span><span class="fill"></span></div>
+        <div class="line" style="flex:2.6"><span class="lab">Lieu</span><span class="fill"></span></div>
+    </div>
+
+    <h2>Parties</h2>
+    <div class="row">
+        <div class="card">
+            <h3>Cédant <span>— remet le véhicule</span></h3>
+            <div class="line"><span class="lab">Nom, prénom</span><span class="fill"></span></div>
+            <div class="line"><span class="lab">Société</span><span class="fill"></span></div>
+            <div class="line"><span class="lab">Téléphone</span><span class="fill"></span></div>
+            <div class="line"><span class="lab">E-mail</span><span class="fill"></span></div>
+        </div>
+        <div class="card">
+            <h3>Prenant <span>— reçoit le véhicule</span></h3>
+            <div class="line"><span class="lab">Nom, prénom</span><span class="fill"></span></div>
+            <div class="line"><span class="lab">Société</span><span class="fill"></span></div>
+            <div class="line"><span class="lab">Téléphone</span><span class="fill"></span></div>
+            <div class="line"><span class="lab">E-mail</span><span class="fill"></span></div>
+        </div>
+    </div>
+
+    <h2>Véhicule</h2>
+    <div class="row" style="align-items:flex-end">
+        <div class="plate" style="flex:none"><span>Immatriculation</span></div>
+        <div>
+            <div class="line"><span class="lab">Marque, modèle</span><span class="fill"></span></div>
+            <div class="row">
+                <div class="line"><span class="lab">Couleur</span><span class="fill"></span></div>
+                <div class="line"><span class="lab">Kilométrage</span><span class="fill"></span><span class="unit">km</span></div>
+            </div>
+        </div>
+    </div>
+    <div class="checks" style="margin-top:2mm">
+        <span class="lab">Énergie</span>
+        <span class="opt"><i class="box"></i>Essence</span><span class="opt"><i class="box"></i>Diesel</span><span class="opt"><i class="box"></i>Hybride</span><span class="opt"><i class="box"></i>Électrique</span>
+        <span class="lab" style="margin-left:5mm">Niveau</span>
+        <span class="opt"><i class="box"></i>Réserve</span><span class="opt"><i class="box"></i>1/4</span><span class="opt"><i class="box"></i>1/2</span><span class="opt"><i class="box"></i>3/4</span><span class="opt"><i class="box"></i>Plein</span>
+    </div>
+    <div class="checks" style="margin-top:1mm">
+        <span class="lab">Batterie</span><span style="display:inline-block;width:14mm;border-bottom:0.25mm solid var(--rule);height:4.6mm"></span><span style="margin:0 6mm 0 1.2mm;color:var(--ink-soft)">%</span>
+        <span class="lab">Conditions du relevé</span>
+        <span class="opt"><i class="box"></i>Jour</span><span class="opt"><i class="box"></i>Nuit</span><span class="opt"><i class="box"></i>Sec</span><span class="opt"><i class="box"></i>Pluie</span><span class="opt"><i class="box"></i>Neige</span><span class="opt"><i class="box"></i>Véhicule sale</span>
+    </div>
+
+    <div class="row" style="margin-top:0">
+        <div>
+            <h2>Documents remis</h2>
+            <table>
+                <thead><tr><th></th><th>Présent</th><th>Absent</th><th>Remarque</th></tr></thead>
+                <tbody>
+                    <tr><td>Carte grise</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"><i class="box"></i>originale <i class="box" style="margin-left:1.2mm"></i>copie</td></tr>
+                    <tr><td>Attestation d'assurance</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                    <tr><td>Double de clé</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                    <tr><td>Vignette Crit'Air</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                    <tr><td>Badge télépéage</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                    <tr><td>Carte carburant</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                    <tr><td>Carnet d'entretien, notice</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <h2>Équipements</h2>
+            <table>
+                <thead><tr><th></th><th>Présent</th><th>Absent</th><th>Remarque</th></tr></thead>
+                <tbody>
+                    <tr><td>Roue de secours ou kit</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                    <tr><td>Gilet et triangle</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                    <tr><td>Enjoliveurs ou jantes (4)</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                    <tr><td>Câble de recharge</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                    <tr><td>Cache-bagages</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                    <tr><td>Antenne</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                    <tr><td>Autre :</td><td class="c"><i class="box"></i></td><td class="c"><i class="box"></i></td><td class="note"></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h2>État général</h2>
+    <table class="state">
+        <tbody>
+            <tr><td>Propreté intérieure</td><td><span class="opt"><i class="box"></i>Propre</span><span class="opt"><i class="box"></i>Correcte</span><span class="opt"><i class="box"></i>Sale</span><span class="opt"><i class="box"></i>Très sale</span></td></tr>
+            <tr><td>Propreté extérieure</td><td><span class="opt"><i class="box"></i>Propre</span><span class="opt"><i class="box"></i>Correcte</span><span class="opt"><i class="box"></i>Sale</span><span class="opt"><i class="box"></i>Très sale</span></td></tr>
+            <tr><td>Sièges et banquettes</td><td><span class="opt"><i class="box"></i>Bon état</span><span class="opt"><i class="box"></i>Usure normale</span><span class="opt"><i class="box"></i>Taches</span><span class="opt"><i class="box"></i>Déchirures</span></td></tr>
+            <tr><td>Coffre</td><td><span class="opt"><i class="box"></i>Propre</span><span class="opt"><i class="box"></i>Correct</span><span class="opt"><i class="box"></i>Sale</span></td></tr>
+            <tr><td>Pare-brise</td><td><span class="opt"><i class="box"></i>Intact</span><span class="opt"><i class="box"></i>Impact</span><span class="opt"><i class="box"></i>Fissure</span></td></tr>
+            <tr><td>Voyants allumés au tableau de bord</td><td><span class="opt"><i class="box"></i>Aucun</span><span class="opt"><i class="box"></i>Oui, lesquels :</span></td></tr>
+        </tbody>
+    </table>
+    <div class="lines" style="margin-top:1mm">
+        <div class="line"><span class="lab">Remarques sur l'état général</span><span class="fill"></span></div>
+        <div class="fill-row"></div>
+    </div>
+
+    <footer class="foot">
+        <span><b>PolyValences</b> · SIREN 479 072 118 · 1 place Paul Verlaine, 92100 Boulogne-Billancourt · contact@polyvalences.eu</span>
+        <span>1 / 2</span>
+    </footer>
+</section>
+
+<!-- ================= VERSO ================= -->
+<section class="sheet">
+    <header class="head compact">
+        <img src="../images/logo-polyvalences.png" alt="PolyValences">
+        <div class="head-title"><h1>État des lieux véhicule — relevé des dommages</h1></div>
+        <div class="head-meta" style="width:66mm">
+            <div class="line"><span class="lab">Immatriculation</span><span class="fill"></span></div>
+        </div>
+    </header>
+
+    <h2>Dommages constatés <small>Entourez la zone sur le schéma, puis décrivez chaque dommage dans le tableau.</small></h2>
+    <div class="damage">
+        <div class="diagram">
+            <svg viewBox="20 20 280 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma du véhicule vu de dessus, 12 zones numérotées">
+                <g fill="none" stroke="#0b1a2e" stroke-width="1.6">
+                    <rect x="60" y="40" width="200" height="400" rx="42" fill="#fff"/>
+                    <path d="M82 122 Q160 94 238 122 L232 162 Q160 144 88 162 Z" fill="#eef2f7"/>
+                    <path d="M88 312 Q160 330 232 312 L238 342 Q160 368 82 342 Z" fill="#eef2f7"/>
+                    <rect x="92" y="172" width="136" height="130" rx="10" stroke-width="1"/>
+                    <path d="M60 162 L92 172 M260 162 L228 172 M60 312 L92 302 M260 312 L228 302 M60 236 L92 236 M260 236 L228 236" stroke-width="1"/>
+                    <ellipse cx="49" cy="160" rx="11" ry="6.5" fill="#fff"/>
+                    <ellipse cx="271" cy="160" rx="11" ry="6.5" fill="#fff"/>
+                </g>
+                <g fill="#0b1a2e">
+                    <rect x="46" y="84" width="14" height="42" rx="6"/><rect x="260" y="84" width="14" height="42" rx="6"/>
+                    <rect x="46" y="352" width="14" height="42" rx="6"/><rect x="260" y="352" width="14" height="42" rx="6"/>
+                </g>
+                <g font-family="DM Sans, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#0b1a2e">
+                    <g fill="#fff" stroke="#1d4f91" stroke-width="1.4">
+                        <circle cx="160" cy="40" r="11"/><circle cx="84" cy="96" r="11"/><circle cx="76" cy="204" r="11"/><circle cx="84" cy="384" r="11"/>
+                        <circle cx="160" cy="440" r="11"/><circle cx="236" cy="384" r="11"/><circle cx="244" cy="204" r="11"/><circle cx="236" cy="96" r="11"/>
+                        <circle cx="160" cy="84" r="11"/><circle cx="160" cy="236" r="11"/><circle cx="160" cy="396" r="11"/><circle cx="160" cy="140" r="11"/>
+                    </g>
+                    <text x="160" y="44.5">1</text><text x="84" y="100.5">2</text><text x="76" y="208.5">3</text><text x="84" y="388.5">4</text>
+                    <text x="160" y="444.5">5</text><text x="236" y="388.5">6</text><text x="244" y="208.5">7</text><text x="236" y="100.5">8</text>
+                    <text x="160" y="88.5">9</text><text x="160" y="240.5">10</text><text x="160" y="400.5">11</text><text x="160" y="144.5">12</text>
+                </g>
+            </svg>
+            <p>Avant du véhicule en haut<br>Gauche = côté conducteur</p>
+        </div>
+        <div class="damage-side">
+            <div class="legend">
+                <span><b>1</b>Pare-chocs avant</span><span><b>5</b>Pare-chocs arrière</span><span><b>9</b>Capot</span>
+                <span><b>2</b>Aile avant gauche</span><span><b>6</b>Aile arrière droite</span><span><b>10</b>Toit</span>
+                <span><b>3</b>Portes gauches</span><span><b>7</b>Portes droites</span><span><b>11</b>Hayon, coffre</span>
+                <span><b>4</b>Aile arrière gauche</span><span><b>8</b>Aile avant droite</span><span><b>12</b>Pare-brise</span>
+            </div>
+            <div class="codes">Type : <b>R</b> rayure · <b>B</b> bosse · <b>E</b> éclat · <b>C</b> cassé · <b>M</b> manquant · <b>J</b> jante · <b>A</b> autre</div>
+            <table class="dmg">
+                <thead><tr><th class="n">N°</th><th class="z">Zone</th><th class="t">Type</th><th style="text-align:left">Description, taille approximative</th><th class="p">Photo</th></tr></thead>
+                <tbody>
+                    <tr><td class="c n">1</td><td></td><td></td><td></td><td class="c p"><i class="box"></i></td></tr>
+                    <tr><td class="c n">2</td><td></td><td></td><td></td><td class="c p"><i class="box"></i></td></tr>
+                    <tr><td class="c n">3</td><td></td><td></td><td></td><td class="c p"><i class="box"></i></td></tr>
+                    <tr><td class="c n">4</td><td></td><td></td><td></td><td class="c p"><i class="box"></i></td></tr>
+                    <tr><td class="c n">5</td><td></td><td></td><td></td><td class="c p"><i class="box"></i></td></tr>
+                    <tr><td class="c n">6</td><td></td><td></td><td></td><td class="c p"><i class="box"></i></td></tr>
+                    <tr><td class="c n">7</td><td></td><td></td><td></td><td class="c p"><i class="box"></i></td></tr>
+                    <tr><td class="c n">8</td><td></td><td></td><td></td><td class="c p"><i class="box"></i></td></tr>
+                </tbody>
+            </table>
+            <div class="none"><i class="box"></i>Aucun dommage apparent relevé</div>
+        </div>
+    </div>
+
+    <div class="checks" style="margin-top:3mm">
+        <span class="lab" style="color:var(--ink);font-weight:700">Photos prises</span>
+        <span class="opt"><i class="box"></i>Avant</span><span class="opt"><i class="box"></i>Arrière</span><span class="opt"><i class="box"></i>Côté gauche</span><span class="opt"><i class="box"></i>Côté droit</span><span class="opt"><i class="box"></i>Compteur</span><span class="opt"><i class="box"></i>Intérieur</span><span class="opt"><i class="box"></i>Dommages</span>
+    </div>
+
+    <h2>Objets personnels laissés dans le véhicule</h2>
+    <div class="lines"><div class="fill-row"></div><div class="fill-row"></div></div>
+
+    <h2>Observations</h2>
+    <div class="lines"><div class="fill-row"></div><div class="fill-row"></div><div class="fill-row"></div><div class="fill-row"></div></div>
+
+    <h2>Signatures</h2>
+    <div class="sign">
+        <div class="card">
+            <h3>Cédant <span>— remet le véhicule</span></h3>
+            <div class="line"><span class="lab">Nom</span><span class="fill"></span></div>
+            <div class="line"><span class="lab"><i class="box"></i>Absent, motif</span><span class="fill"></span></div>
+            <div class="pad"><span>Date, heure et signature</span></div>
+        </div>
+        <div class="card">
+            <h3>Prenant <span>— reçoit le véhicule</span></h3>
+            <div class="line"><span class="lab">Nom</span><span class="fill"></span></div>
+            <div class="line"><span class="lab"><i class="box"></i>Absent, motif</span><span class="fill"></span></div>
+            <div class="pad"><span>Date, heure et signature</span></div>
+        </div>
+    </div>
+    <p class="notice">Établi en deux exemplaires, un pour chaque partie. Les signataires reconnaissent l'exactitude des constatations portées sur cette fiche au moment de la remise du véhicule.</p>
+
+    <footer class="foot">
+        <span><b>PolyValences</b> · SIREN 479 072 118 · polyvalences.eu · contact@polyvalences.eu</span>
+        <span>2 / 2</span>
+    </footer>
+</section>
+
+</body>
+</html>

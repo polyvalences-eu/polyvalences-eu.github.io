@@ -418,6 +418,24 @@
             max-height:90vh; overflow-y:auto; animation:fadeIn 0.3s ease;
         }
 
+        .edl-form label { font-size:13px; font-weight:600; color:var(--slate-700); display:block; margin:12px 0 5px; }
+        .edl-form input, .edl-form select, .edl-form textarea {
+            width:100%; padding:11px 12px; border:1px solid var(--slate-300); border-radius:8px;
+            font-size:16px; font-family:'DM Sans',sans-serif; background:white; color:var(--navy);
+        }
+        .edl-form input:focus, .edl-form select:focus, .edl-form textarea:focus { outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue); }
+        .edl-form .edl-form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+        .edl-form h4 { font-size:14px; font-weight:700; color:var(--navy); margin:22px 0 2px; }
+        .edl-form .edl-form-hint { font-size:13px; color:var(--slate-600); margin-top:6px; line-height:1.45; }
+        .edl-form .edl-dmg-row { border:1px solid var(--slate-200); border-radius:10px; padding:10px 12px 12px; margin-top:10px; }
+        .edl-form .edl-dmg-remove { margin-top:10px; background:none; border:1px solid #fca5a5; color:#b91c1c; padding:10px 14px; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; }
+        .edl-form .edl-dmg-add { margin-top:12px; width:100%; background:white; border:1px dashed var(--slate-400); color:var(--navy); padding:12px; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; font-family:inherit; }
+        .edl-form-actions { display:flex; gap:10px; margin-top:22px; }
+        .edl-form-actions button { padding:13px 18px; border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; font-family:'DM Sans',sans-serif; }
+        .edl-form-actions .primary { flex:1; background:var(--navy); color:white; border:none; }
+        .edl-form-actions .primary:disabled { opacity:.6; cursor:default; }
+        .edl-form-actions .secondary { background:none; border:1px solid var(--slate-300); color:var(--slate-700); }
+
         @media (max-width:768px) {
             .data-table { font-size:12px; }
             .data-table thead th, .data-table tbody td { padding:8px 6px; }
@@ -711,6 +729,7 @@
                 <button class="btn-refresh" onclick="openCreateDraftEdl()" style="background:var(--blue); color:white; border-color:var(--blue);">
                     <i class="fas fa-plus"></i> EDL vierge
                 </button>
+                <a class="btn-refresh" href="../edl-papier/" target="_blank" rel="noopener" style="text-decoration:none"><i class="fas fa-print"></i> Fiche papier</a>
                 <button class="btn-refresh" onclick="loadAdminInspections()"><i class="fas fa-sync-alt"></i></button>
             </div>
         </div>
@@ -742,6 +761,80 @@
                         <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--slate-400)"><i class="fas fa-spinner fa-spin"></i> Chargement...</td></tr>
                     </tbody>
                 </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale envoi EDL par email -->
+    <div class="modal-overlay" id="edlEmailModal">
+        <div class="modal-content edl-form">
+            <h3 style="font-size:17px; font-weight:700; color:var(--navy); margin-bottom:6px;">Envoyer l'état des lieux par email</h3>
+            <p class="edl-form-hint" id="edlEmailInfo"></p>
+            <label for="edlEmailTo">Adresse email du destinataire</label>
+            <input type="email" id="edlEmailTo" inputmode="email" autocomplete="off" placeholder="nom@entreprise.fr">
+            <p class="edl-form-hint">Le destinataire reçoit un lien pour consulter et imprimer le document, sans créer de compte. Le lien reste valable 30 jours.</p>
+            <div class="edl-form-actions">
+                <button class="primary" id="btnSendEdlEmail" onclick="submitSendEdlEmail()">Envoyer</button>
+                <button class="secondary" onclick="document.getElementById('edlEmailModal').classList.remove('show')">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale modification EDL -->
+    <div class="modal-overlay" id="edlEditModal">
+        <div class="modal-content edl-form">
+            <h3 style="font-size:17px; font-weight:700; color:var(--navy); margin-bottom:6px;">Modifier l'état des lieux</h3>
+            <p class="edl-form-hint" id="edlEditInfo"></p>
+
+            <h4>Véhicule</h4>
+            <label for="eeoPlate">Plaque</label>
+            <input type="text" id="eeoPlate" autocapitalize="characters" style="text-transform:uppercase">
+            <div class="edl-form-row">
+                <div><label for="eeoBrand">Marque</label><input type="text" id="eeoBrand"></div>
+                <div><label for="eeoModel">Modèle</label><input type="text" id="eeoModel"></div>
+            </div>
+            <div class="edl-form-row">
+                <div><label for="eeoMileage">Kilométrage</label><input type="number" id="eeoMileage" inputmode="numeric"></div>
+                <div><label for="eeoFuel">Carburant</label><select id="eeoFuel"></select></div>
+            </div>
+
+            <h4>Parties</h4>
+            <div class="edl-form-row">
+                <div><label for="eeoCedantName">Cédant (remet le véhicule)</label><input type="text" id="eeoCedantName"></div>
+                <div><label for="eeoCedantCompany">Entreprise du cédant</label><input type="text" id="eeoCedantCompany"></div>
+            </div>
+            <div class="edl-form-row">
+                <div><label for="eeoPrenantName">Prenant (reçoit le véhicule)</label><input type="text" id="eeoPrenantName"></div>
+                <div><label for="eeoPrenantCompany">Entreprise du prenant</label><input type="text" id="eeoPrenantCompany"></div>
+            </div>
+            <div id="eeoManualClient">
+                <label for="eeoCompany">Client (entreprise ou nom)</label>
+                <input type="text" id="eeoCompany">
+                <div class="edl-form-row">
+                    <div><label for="eeoEmail">Email de contact</label><input type="email" id="eeoEmail" inputmode="email"></div>
+                    <div><label for="eeoPhone">Téléphone de contact</label><input type="tel" id="eeoPhone"></div>
+                </div>
+            </div>
+
+            <h4>Dommages</h4>
+            <div id="eeoDamages"></div>
+            <button type="button" class="edl-dmg-add" onclick="editEdlAddDamage()">Ajouter un dommage</button>
+
+            <h4>Remarques</h4>
+            <label for="eeoObservations">Observations</label>
+            <textarea id="eeoObservations" rows="3"></textarea>
+            <label for="eeoPersonalItems">Objets personnels laissés dans le véhicule</label>
+            <textarea id="eeoPersonalItems" rows="2"></textarea>
+
+            <div id="eeoReasonBlock">
+                <h4>Motif de la modification</h4>
+                <label for="eeoReason">Ce motif apparaît sur le document, avec la date et les valeurs avant / après.</label>
+                <input type="text" id="eeoReason" placeholder="Ex : erreur de saisie du kilométrage">
+            </div>
+
+            <div class="edl-form-actions">
+                <button class="primary" id="btnSaveEdlEdit" onclick="submitEditEdl()">Enregistrer la modification</button>
+                <button class="secondary" onclick="document.getElementById('edlEditModal').classList.remove('show')">Annuler</button>
             </div>
         </div>
     </div>
@@ -981,7 +1074,7 @@
             </div>
             <div style="font-size:11px;color:var(--slate-500);text-align:center;margin-bottom:16px">
                 1-Pare-choc AV &bull; 2-Aile AVG &bull; 3-Porte AVG &bull; 4-Aile ARG &bull; 5-Pare-choc AR &bull; 6-Aile ARD<br>
-                7-Porte ARD &bull; 8-Aile AVD &bull; 9-Capot &bull; 10-Toit &bull; 11-Hayon/Coffre &bull; 12-Pare-brise
+                7-Porte AVD &bull; 8-Aile AVD &bull; 9-Capot &bull; 10-Toit &bull; 11-Hayon/Coffre &bull; 12-Pare-brise
             </div>
             <div id="aDamagesSummary" style="margin-bottom:16px"></div>
             <div class="quality-alert">Prenez les photos directement depuis l'appareil. Le détail doit être lisible.</div>
@@ -4225,6 +4318,9 @@
             }
             if (e.status === 'draft') {
                 actionHtml += ' <button class="btn-action btn-action-blue" onclick="event.stopPropagation();openAdminEdlWizardFromDraft(' + e.id + ')"><i class="fas fa-pen"></i> Compléter</button>';
+            } else {
+                actionHtml += ' <button class="btn-action btn-action-blue" onclick="event.stopPropagation();openSendEdlEmail(' + e.id + ')"><i class="fas fa-paper-plane"></i> Envoyer</button>';
+                actionHtml += ' <button class="btn-action btn-action-gray" onclick="event.stopPropagation();openEditEdl(' + e.id + ')"><i class="fas fa-pen"></i> Modifier</button>';
             }
 
             return `<tr>
@@ -4237,6 +4333,168 @@
                 <td>${actionHtml}</td>
             </tr>`;
         }).join('');
+    }
+
+    // ===== EDL : envoi par email + modification =====
+    const EDL_DMG_TYPES = { rayure:'Rayure', bosse:'Bosse', eclat:'Éclat', casse:'Cassé' };
+    const EDL_FUEL_LABELS = { '1/4':'1/4', '1/2':'1/2', '3/4':'3/4', 'full':'Plein' };
+    let sendEdlId = null;
+    let editEdlId = null;
+    let editEdlDamages = [];
+
+    function edlEsc(v) {
+        return String(v === null || v === undefined ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    async function fetchEdlDetail(id) {
+        const res = await fetch(API + '/api/inspections/' + id, { headers: { 'Authorization': 'Bearer ' + authToken } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.inspection) throw new Error(data.error || 'EDL introuvable');
+        return data.inspection;
+    }
+
+    async function openSendEdlEmail(id) {
+        try {
+            const insp = await fetchEdlDetail(id);
+            sendEdlId = id;
+            document.getElementById('edlEmailInfo').textContent = 'Véhicule ' + (insp.plate || '') + (insp.company_name ? ' — ' + insp.company_name : '');
+            document.getElementById('edlEmailTo').value = insp.contact_email || '';
+            document.getElementById('edlEmailModal').classList.add('show');
+            document.getElementById('edlEmailTo').focus();
+        } catch (err) { showToast(err.message || 'Erreur de connexion', 'error'); }
+    }
+
+    async function submitSendEdlEmail() {
+        const email = document.getElementById('edlEmailTo').value.trim();
+        if (!email) { showToast('Saisissez l\'adresse email du destinataire.', 'error'); return; }
+        const btn = document.getElementById('btnSendEdlEmail');
+        btn.disabled = true; btn.textContent = 'Envoi…';
+        try {
+            const res = await fetch(API + '/api/admin/inspections/' + sendEdlId + '/send-email', {
+                method: 'POST',
+                headers: { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.success) {
+                document.getElementById('edlEmailModal').classList.remove('show');
+                showToast(data.message);
+            } else showToast(data.error || 'L\'email n\'a pas pu être envoyé.', 'error');
+        } catch (err) { showToast('Erreur de connexion. Réessayez.', 'error'); }
+        finally { btn.disabled = false; btn.textContent = 'Envoyer'; }
+    }
+
+    function renderEditEdlDamages() {
+        const box = document.getElementById('eeoDamages');
+        if (editEdlDamages.length === 0) {
+            box.innerHTML = '<p class="edl-form-hint">Aucun dommage enregistré.</p>';
+            return;
+        }
+        box.innerHTML = editEdlDamages.map((d, i) => {
+            const zoneOpts = Object.entries(A_ZONE_NAMES).map(([z, name]) => '<option value="' + z + '"' + (String(d.zone) === z ? ' selected' : '') + '>' + z + ' — ' + name + '</option>').join('');
+            const types = Object.assign({}, EDL_DMG_TYPES);
+            if (d.type && !types[d.type]) types[d.type] = d.type;
+            const typeOpts = Object.entries(types).map(([t, label]) => '<option value="' + edlEsc(t) + '"' + (d.type === t ? ' selected' : '') + '>' + edlEsc(label) + '</option>').join('');
+            return '<div class="edl-dmg-row" data-i="' + i + '">' +
+                '<div class="edl-form-row">' +
+                    '<div><label>Zone</label><select data-f="zone">' + zoneOpts + '</select></div>' +
+                    '<div><label>Type</label><select data-f="type">' + typeOpts + '</select></div>' +
+                '</div>' +
+                '<label>Description</label><input type="text" data-f="description" value="' + edlEsc(d.description) + '">' +
+                (d.photo ? '<p class="edl-form-hint">Photo jointe conservée.</p>' : '') +
+                '<button type="button" class="edl-dmg-remove" onclick="editEdlRemoveDamage(' + i + ')">Supprimer ce dommage</button>' +
+            '</div>';
+        }).join('');
+    }
+
+    function syncEditEdlDamages() {
+        document.querySelectorAll('#eeoDamages .edl-dmg-row').forEach(row => {
+            const d = editEdlDamages[parseInt(row.dataset.i, 10)];
+            if (!d) return;
+            d.zone = parseInt(row.querySelector('[data-f=zone]').value, 10);
+            d.zoneLabel = A_ZONE_NAMES[d.zone] || '';
+            d.type = row.querySelector('[data-f=type]').value;
+            d.description = row.querySelector('[data-f=description]').value.trim();
+        });
+    }
+
+    function editEdlAddDamage() {
+        syncEditEdlDamages();
+        editEdlDamages.push({ zone: 1, zoneLabel: A_ZONE_NAMES[1], type: 'rayure', description: '', photo: null });
+        renderEditEdlDamages();
+    }
+
+    function editEdlRemoveDamage(i) {
+        syncEditEdlDamages();
+        editEdlDamages.splice(i, 1);
+        renderEditEdlDamages();
+    }
+
+    async function openEditEdl(id) {
+        try {
+            const insp = await fetchEdlDetail(id);
+            editEdlId = id;
+            const set = (elId, v) => { document.getElementById(elId).value = (v === null || v === undefined) ? '' : v; };
+            set('eeoPlate', insp.plate); set('eeoBrand', insp.brand); set('eeoModel', insp.model);
+            set('eeoMileage', insp.mileage);
+            const fuel = Object.assign({}, EDL_FUEL_LABELS);
+            if (insp.fuel_level && !fuel[insp.fuel_level]) fuel[insp.fuel_level] = insp.fuel_level;
+            document.getElementById('eeoFuel').innerHTML = '<option value="">Non renseigné</option>' +
+                Object.entries(fuel).map(([v, label]) => '<option value="' + edlEsc(v) + '"' + (insp.fuel_level === v ? ' selected' : '') + '>' + edlEsc(label) + '</option>').join('');
+            set('eeoCedantName', insp.cedant_name); set('eeoCedantCompany', insp.cedant_company);
+            set('eeoPrenantName', insp.prenant_name); set('eeoPrenantCompany', insp.prenant_company);
+            set('eeoCompany', insp.company_name); set('eeoEmail', insp.contact_email); set('eeoPhone', insp.contact_phone);
+            document.getElementById('eeoManualClient').style.display = insp.client_id ? 'none' : '';
+            set('eeoObservations', insp.observations); set('eeoPersonalItems', insp.personal_items);
+            set('eeoReason', '');
+            let dmg = [];
+            try { dmg = JSON.parse(insp.damages || '[]') || []; } catch (e) { dmg = []; }
+            editEdlDamages = dmg.map(d => ({ zone: d.zone, zoneLabel: d.zoneLabel || '', type: d.type || '', description: d.description || '', photo: d.photo || null }));
+            renderEditEdlDamages();
+            const signed = insp.status !== 'draft';
+            document.getElementById('eeoReasonBlock').style.display = signed ? '' : 'none';
+            document.getElementById('edlEditInfo').textContent = signed
+                ? 'Cet état des lieux est déjà enregistré. Chaque modification sera indiquée sur le document.'
+                : 'Brouillon : les modifications ne laissent pas de mention.';
+            document.getElementById('edlEditModal').classList.add('show');
+            document.querySelector('#edlEditModal .modal-content').scrollTop = 0;
+        } catch (err) { showToast(err.message || 'Erreur de connexion', 'error'); }
+    }
+
+    async function submitEditEdl() {
+        syncEditEdlDamages();
+        const val = elId => document.getElementById(elId).value.trim();
+        if (!val('eeoPlate')) { showToast('La plaque est obligatoire.', 'error'); return; }
+        const reasonNeeded = document.getElementById('eeoReasonBlock').style.display !== 'none';
+        if (reasonNeeded && !val('eeoReason')) { showToast('Indiquez le motif de la modification.', 'error'); document.getElementById('eeoReason').focus(); return; }
+        const body = {
+            plate: val('eeoPlate'), brand: val('eeoBrand'), model: val('eeoModel'),
+            mileage: val('eeoMileage'), fuel_level: document.getElementById('eeoFuel').value,
+            cedant_name: val('eeoCedantName'), cedant_company: val('eeoCedantCompany'),
+            prenant_name: val('eeoPrenantName'), prenant_company: val('eeoPrenantCompany'),
+            observations: val('eeoObservations'), personal_items: val('eeoPersonalItems'),
+            damages: editEdlDamages,
+            reason: val('eeoReason')
+        };
+        if (document.getElementById('eeoManualClient').style.display !== 'none') {
+            body.company_name = val('eeoCompany'); body.contact_email = val('eeoEmail'); body.contact_phone = val('eeoPhone');
+        }
+        const btn = document.getElementById('btnSaveEdlEdit');
+        btn.disabled = true; btn.textContent = 'Enregistrement…';
+        try {
+            const res = await fetch(API + '/api/admin/inspections/' + editEdlId, {
+                method: 'PUT',
+                headers: { 'Authorization': 'Bearer ' + authToken, 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.success) {
+                document.getElementById('edlEditModal').classList.remove('show');
+                showToast(data.message);
+                loadAdminInspections();
+            } else showToast(data.error || 'La modification n\'a pas pu être enregistrée.', 'error');
+        } catch (err) { showToast('Erreur de connexion. Réessayez.', 'error'); }
+        finally { btn.disabled = false; btn.textContent = 'Enregistrer la modification'; }
     }
 
     async function loadAdminInspections() {
@@ -5138,7 +5396,7 @@
     // ===== ADMIN EDL WIZARD =====
     const A_ZONE_NAMES = {
         1:'Pare-choc AV',2:'Aile AVG',3:'Porte AVG',4:'Aile ARG',
-        5:'Pare-choc AR',6:'Aile ARD',7:'Porte ARD',8:'Aile AVD',
+        5:'Pare-choc AR',6:'Aile ARD',7:'Porte AVD',8:'Aile AVD',
         9:'Capot',10:'Toit',11:'Hayon/Coffre',12:'Pare-brise'
     };
     let aEdlMode = null;
@@ -5265,19 +5523,29 @@
     function aInitSigCanvas(canvasId) {
         const canvas = document.getElementById(canvasId);
         if (!canvas) return;
-        const wrap = canvas.parentElement;
-        canvas.width = wrap.clientWidth - 4;
-        canvas.height = Math.max(120, wrap.clientHeight || 160);
         const ctx = canvas.getContext('2d');
-        ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.strokeStyle = '#0b1a2e';
         if (canvasId==='aSigDriver') { aSigDriverCanvas=canvas; aSigDriverCtx=ctx; }
         else { aSigClientCanvas=canvas; aSigClientCtx=ctx; }
+        // Le canvas doit avoir la taille réellement affichée, sinon le trait est décalé par rapport au doigt.
+        // On ne redimensionne que s'il est visible et vide (redimensionner efface le tracé).
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width >= 10) {
+            const w = Math.round(rect.width), h = Math.round(rect.height) || 160;
+            if ((canvas.width !== w || canvas.height !== h) && aIsCanvasBlank(canvas)) { canvas.width = w; canvas.height = h; }
+        }
+        ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.strokeStyle = '#0b1a2e';
+        if (canvas._sigBound) return;
+        canvas._sigBound = true;
         let drawing = false, lastX, lastY;
-        function getPos(e) { const rect=canvas.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return {x:t.clientX-rect.left,y:t.clientY-rect.top}; }
+        function getPos(e) {
+            const r = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e;
+            return { x: (t.clientX - r.left) * canvas.width / r.width, y: (t.clientY - r.top) * canvas.height / r.height };
+        }
+        function draw(p) { ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.stroke(); lastX=p.x; lastY=p.y; }
         canvas.addEventListener('mousedown',e=>{drawing=true;const p=getPos(e);lastX=p.x;lastY=p.y;});
         canvas.addEventListener('touchstart',e=>{e.preventDefault();drawing=true;const p=getPos(e);lastX=p.x;lastY=p.y;},{passive:false});
-        canvas.addEventListener('mousemove',e=>{if(!drawing)return;const p=getPos(e);ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(p.x,p.y);ctx.stroke();lastX=p.x;lastY=p.y;});
-        canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;const p=getPos(e);ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(p.x,p.y);ctx.stroke();lastX=p.x;lastY=p.y;},{passive:false});
+        canvas.addEventListener('mousemove',e=>{if(!drawing)return;draw(getPos(e));});
+        canvas.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;draw(getPos(e));},{passive:false});
         canvas.addEventListener('mouseup',()=>{drawing=false;});
         canvas.addEventListener('touchend',()=>{drawing=false;});
         canvas.addEventListener('mouseleave',()=>{drawing=false;});
@@ -5288,12 +5556,14 @@
         const absent = document.getElementById('aEdlClientAbsent').checked;
         document.getElementById('aClientSigSection').style.display = absent ? 'none' : '';
         document.getElementById('aAbsentReasonSection').style.display = absent ? '' : 'none';
+        if (!absent) aInitSigCanvas('aSigClient');
     }
 
     function aToggleCedantAbsent() {
         const absent = document.getElementById('aEdlCedantAbsent').checked;
         document.getElementById('aCedantSigSection').style.display = absent ? 'none' : '';
         document.getElementById('aCedantAbsentReasonSection').style.display = absent ? '' : 'none';
+        if (!absent) aInitSigCanvas('aSigDriver');
     }
 
     function aToggleManualClient() {
@@ -5327,7 +5597,10 @@
             nextBtn.innerHTML = 'Suivant <i class="fas fa-arrow-right"></i>';
             nextBtn.onclick = aEdlNext;
         }
+        // C'est l'overlay qui défile, pas la fenêtre
+        document.getElementById('aEdlOverlay').scrollTop = 0;
         window.scrollTo(0,0);
+        if (step===3) requestAnimationFrame(()=>{ aInitSigCanvas('aSigDriver'); aInitSigCanvas('aSigClient'); });
     }
 
     function aEdlNext() {
@@ -5464,6 +5737,7 @@
             document.getElementById('aEdlWizType').value = draftData.type||'standalone';
             aSetContextReadOnly(true);
             aToggleManualClient();
+            document.getElementById('aEdlManualCompany').value = draftData.company_name||'';
         }
 
         // Pre-fill cedant/prenant
@@ -5482,7 +5756,8 @@
         aShowEdlStep(1);
         document.getElementById('aEdlOverlay').classList.add('active');
         document.body.style.overflow = 'hidden';
-        requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ aInitSigCanvas('aSigDriver'); aInitSigCanvas('aSigClient'); }); });
+        // Signatures remises à zéro ; les canvas sont dimensionnés à l'affichage de l'étape 3
+        aClearSig('aSigDriver'); aClearSig('aSigClient');
     }
 
     function openAdminEdlWizardFromDraft(edlId) {
@@ -5559,9 +5834,27 @@
             }
             if (uploadFailed) { submitBtn.disabled=false; submitBtn.innerHTML='<i class="fas fa-check-circle"></i> Valider et Signer'; return; }
 
-            // 3. Signatures
-            const sigDriverData = aSigDriverCanvas.toDataURL('image/png');
-            const sigClientData = absent ? null : aSigClientCanvas.toDataURL('image/png');
+            // 2b. Photo du compteur
+            let mileagePhotoKey = null;
+            if (aEdlMileagePhotoFile) {
+                const fd = new FormData();
+                if (aEdlDraftId) fd.append('inspection_id', aEdlDraftId);
+                else if (aEdlMissionId) fd.append('mission_id', aEdlMissionId);
+                else fd.append('mission_id', 'admin_'+Date.now());
+                fd.append('type', edlType);
+                fd.append('category','mileage');
+                fd.append('file', aEdlMileagePhotoFile);
+                try {
+                    const res = await fetch(API+'/api/inspections/upload',{method:'POST',headers:{'Authorization':'Bearer '+authToken},body:fd});
+                    if (res.ok) { const d=await res.json(); mileagePhotoKey=d.key; }
+                    else { showToast('La photo du compteur n\'a pas pu être envoyée. Réessayez.','error'); uploadFailed=true; }
+                } catch(e) { showToast('Erreur réseau pendant l\'envoi de la photo du compteur.','error'); uploadFailed=true; }
+            }
+            if (uploadFailed) { submitBtn.disabled=false; submitBtn.innerHTML='<i class="fas fa-check-circle"></i> Valider et Signer'; return; }
+
+            // 3. Signatures : chacune suit sa propre case « absent »
+            const sigCedantData = cedantAbsent ? null : aSigDriverCanvas.toDataURL('image/png');
+            const sigPrenantData = prenantAbsent ? null : aSigClientCanvas.toDataURL('image/png');
 
             // 4. Géolocalisation
             let lat=null, lng=null, locationStr=null;
@@ -5583,15 +5876,15 @@
                 personal_items: document.getElementById('aEdlPersonalItems').value.trim()||null,
                 damages: aEdlDamages.map(d=>({zone:d.zone,zoneLabel:d.zoneLabel,type:d.type,description:d.description,photo:d.photoKey})),
                 observations: document.getElementById('aEdlObservations').value||null,
-                photos: [],
+                photos: mileagePhotoKey ? [{type:'mileage',key:mileagePhotoKey}] : [],
                 global_photos: Object.values(aEdlGlobalKeys).filter(Boolean),
                 client_absent: absent,
                 absent_reason: [
                     cedantAbsent ? 'Cédant absent : ' + (document.getElementById('aEdlCedantAbsentReason').value.trim() || 'non précisé') : '',
                     prenantAbsent ? 'Prenant absent : ' + (document.getElementById('aEdlAbsentReason').value.trim() || 'non précisé') : ''
                 ].filter(Boolean).join(' | ') || null,
-                signature_driver: cedantAbsent ? null : sigDriverData,
-                signature_client: prenantAbsent ? null : sigClientData,
+                signature_cedant: sigCedantData,
+                signature_prenant: sigPrenantData,
                 cedant_name: document.getElementById('aEdlCedantName').value.trim()||null,
                 cedant_company: document.getElementById('aEdlCedantCompany').value.trim()||null,
                 prenant_name: document.getElementById('aEdlPrenantName').value.trim()||null,
