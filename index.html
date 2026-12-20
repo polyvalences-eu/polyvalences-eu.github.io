@@ -894,13 +894,13 @@
         /* ===== SERVICES PAR BESOIN ===== */
         .needs { padding: 100px 24px; background: var(--slate-50); }
         .needs-inner { max-width: 1200px; margin: 0 auto; }
-        .needs-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+        .needs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
         .need-card { background: white; border-radius: 12px; padding: 24px; border: 1px solid var(--slate-200); text-decoration: none; transition: all 0.3s; display: block; }
         .need-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); border-color: var(--blue); }
         .need-card h3 { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--slate-900); margin-bottom: 6px; }
         .need-card p { font-size: 13px; color: var(--slate-600); line-height: 1.6; margin-bottom: 12px; }
         .need-card span { font-size: 13px; font-weight: 700; color: var(--blue); display: flex; align-items: center; gap: 6px; }
-        @media (max-width: 1200px) { .needs-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 1024px) { .needs-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 600px) { .needs-grid { grid-template-columns: 1fr; } }
 
         /* ===== FLEET DASHBOARD PREVIEW ===== */
@@ -1514,6 +1514,7 @@
             <a href="/services/reaffectation-vehicule/" class="need-card"><h3>Réaffecter plutôt que louer</h3><p>Un convoyage payé une fois au lieu de trois mois de location.</p><span>En savoir plus <i class="fas fa-arrow-right"></i></span></a>
             <a href="/services/restitution-lld/" class="need-card"><h3>Restitution fin de LLD</h3><p>Préparation et convoyage jusqu'au point de restitution du loueur.</p><span>En savoir plus <i class="fas fa-arrow-right"></i></span></a>
             <a href="/services/convoyage-vehicule-electrique/" class="need-card"><h3>Véhicules électriques</h3><p>Au même prix au-delà de 450 km d'autonomie.</p><span>En savoir plus <i class="fas fa-arrow-right"></i></span></a>
+            <a href="/services/rapatriement-vehicule/" class="need-card"><h3>Rapatriement après panne</h3><p>Votre véhicule réparé, ramené de France ou de l'étranger.</p><span>En savoir plus <i class="fas fa-arrow-right"></i></span></a>
             <a href="/services/transfert-inter-sites/" class="need-card"><h3>Transfert inter-sites</h3><p>Déplacement de véhicules entre vos implantations.</p><span>En savoir plus <i class="fas fa-arrow-right"></i></span></a>
             <a href="/services/flotte-commerciale/" class="need-card"><h3>Flottes commerciales</h3><p>Convoyage dédié aux flottes de commerciaux terrain.</p><span>En savoir plus <i class="fas fa-arrow-right"></i></span></a>
             <a href="/services/visiteurs-medicaux/" class="need-card"><h3>Visiteurs médicaux</h3><p>Convoyage dédié aux flottes du secteur santé et pharmaceutique.</p><span>En savoir plus <i class="fas fa-arrow-right"></i></span></a>
