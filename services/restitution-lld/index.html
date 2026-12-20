@@ -157,7 +157,7 @@
         .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(59,130,246,0.15); border: 1px solid rgba(59,130,246,0.3); color: #93c5fd; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 24px; }
         .hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #60a5fa; }
         .hero h1 { font-size: clamp(32px, 4.2vw, 50px); font-weight: 800; line-height: 1.12; margin-bottom: 20px; }
-        .hero h1 em { font-style: normal; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero h1 em { font-style: normal; color: #93c5fd; }
         .hero-sub { font-size: 18px; color: #cbd5e1; margin-bottom: 32px; max-width: 540px; line-height: 1.7; }
         .hero-sub strong { color: white; }
         .hero-note { margin-top: 14px; font-size: 13px; color: #cbd5e1; }
@@ -315,6 +315,17 @@
         .prices.alt .price-table { background: white; }
         .steps.alt { background: white; }
         @media (max-width: 1024px) { .steps-grid.four { flex-wrap: wrap; } .steps-grid.four .step-card { flex: 1 1 40%; } .steps-grid.four .step-card::before { display: none; } }
+        /* Titres, fil d'Ariane et icones de cartes */
+        .crumb { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
+        .crumb > * + * { margin-left: 10px; }
+        .crumb a { color: #cbd5e1; text-decoration: none; border-bottom: 1px solid rgba(203,213,225,0.45); }
+        .crumb a:hover { color: white; border-color: white; }
+        h3.h-ico { display: flex; align-items: center; gap: 12px; }
+        .h-ico-i { font-size: 20px; flex-shrink: 0; color: var(--blue); }
+        .h-ico-i.green { color: #15803d; }
+        .h-ico-i.amber { color: #b45309; }
+        .h-ico-i.red { color: #b91c1c; }
+        .fleet-feature-icon { background: none; width: 28px; height: auto; padding-top: 2px; font-size: 20px; }
     </style>
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://polyvalences.eu/"}, {"@type": "ListItem", "position": 2, "name": "Restitution fin de LLD", "item": "https://polyvalences.eu/services/restitution-lld/"}]}
@@ -352,7 +363,7 @@
 
 <section class="hero"><div class="hero-inner">
     <div>
-        <div class="hero-badge"><span class="hero-badge-dot"></span> Flottes d'entreprise — fin de contrat</div>
+        <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>Restitution fin de LLD</span></nav>
         <h1>Restitution de véhicules en fin de LLD, <em>sans mobiliser vos équipes.</em></h1>
         <p class="hero-sub">Nous préparons le véhicule, nous l'enlevons sur votre site et nous le convoyons jusqu'au point de restitution de votre loueur. <strong>État des lieux photo au départ et à l'arrivée.</strong></p>
         <a href="/devis/" class="btn-primary"><i class="fas fa-calculator"></i> Calculer le prix de mon trajet</a>
@@ -387,9 +398,9 @@
 <section class="usecases"><div class="usecases-inner">
     <div class="section-header"><h2>Préparer le véhicule avant la restitution</h2><p>Vous décidez de ce qui mérite d'être fait avant l'expertise du loueur. Chaque prestation s'ajoute en option à votre devis de convoyage.</p></div>
     <div class="usecases-grid">
-        <div class="uc-card"><div class="uc-icon blue"><i class="fas fa-shower"></i></div><h3>Lavage avant restitution</h3><p>Un véhicule propre se laisse expertiser sans mauvaise surprise. Deux formules : lavage simple (aspirateur et lavage automatique) ou complet (nettoyage approfondi).</p></div>
-        <div class="uc-card"><div class="uc-icon green"><i class="fas fa-clipboard-check"></i></div><h3>Contrôle technique, entretien, réparations</h3><p>Nous emmenons le véhicule chez nos partenaires et nous le ramenons, sans avance de frais, avec un devis avant toute intervention. Paris et Île-de-France Ouest uniquement.</p></div>
-        <div class="uc-card"><div class="uc-icon amber"><i class="fas fa-warehouse"></i></div><h3>Stockage en attendant la date</h3><p>Le véhicule est libéré avant le rendez-vous du loueur ? Stationnement extérieur de courte durée, ou gardiennage couvert et fermé en Île-de-France.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-shower h-ico-i" aria-hidden="true"></i>Lavage avant restitution</h3><p>Un véhicule propre se laisse expertiser sans mauvaise surprise. Deux formules : lavage simple (aspirateur et lavage automatique) ou complet (nettoyage approfondi).</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-clipboard-check h-ico-i green" aria-hidden="true"></i>Contrôle technique, entretien, réparations</h3><p>Nous emmenons le véhicule chez nos partenaires et nous le ramenons, sans avance de frais, avec un devis avant toute intervention. Paris et Île-de-France Ouest uniquement.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-warehouse h-ico-i amber" aria-hidden="true"></i>Stockage en attendant la date</h3><p>Le véhicule est libéré avant le rendez-vous du loueur ? Stationnement extérieur de courte durée, ou gardiennage couvert et fermé en Île-de-France.</p></div>
     </div>
 </div></section>
 
@@ -406,9 +417,9 @@
 <section class="usecases"><div class="usecases-inner">
     <div class="section-header"><h2>Ce que vous gardez de chaque restitution</h2><p>Une trace datée de l'état du véhicule, du départ de votre site jusqu'à sa remise.</p></div>
     <div class="usecases-grid">
-        <div class="uc-card"><div class="uc-icon blue"><i class="fas fa-camera"></i></div><h3>État des lieux au départ</h3><p>12 zones du véhicule photographiées sur votre site, avec signature électronique.</p></div>
-        <div class="uc-card"><div class="uc-icon green"><i class="fas fa-flag-checkered"></i></div><h3>État des lieux à l'arrivée</h3><p>Les mêmes zones photographiées au point de restitution, avant l'expertise du loueur.</p></div>
-        <div class="uc-card"><div class="uc-icon amber"><i class="fas fa-folder-open"></i></div><h3>Archivage dans l'espace client</h3><p>Les PDF restent consultables, véhicule par véhicule, avec la facture du convoyage.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-camera h-ico-i" aria-hidden="true"></i>État des lieux au départ</h3><p>12 zones du véhicule photographiées sur votre site, avec signature électronique.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-flag-checkered h-ico-i green" aria-hidden="true"></i>État des lieux à l'arrivée</h3><p>Les mêmes zones photographiées au point de restitution, avant l'expertise du loueur.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-folder-open h-ico-i amber" aria-hidden="true"></i>Archivage dans l'espace client</h3><p>Les PDF restent consultables, véhicule par véhicule, avec la facture du convoyage.</p></div>
     </div>
 </div></section>
 

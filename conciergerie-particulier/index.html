@@ -259,11 +259,7 @@
             font-size: clamp(36px, 5vw, 56px);
             font-weight: 800; line-height: 1.1; margin-bottom: 20px;
         }
-        .hero h1 em {
-            font-style: normal;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
+        .hero h1 em { font-style: normal; color: #93c5fd; }
         .hero-sub {
             font-size: 18px; color: #94a3b8;
             margin-bottom: 36px; max-width: 600px; margin-inline: auto; line-height: 1.7;
@@ -557,6 +553,17 @@
             .footer-bottom { flex-direction: column; }
             .services-links-grid { grid-template-columns: 1fr; }
         }
+        /* Titres, fil d'Ariane et icones de cartes */
+        .crumb { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
+        .crumb > * + * { margin-left: 10px; }
+        .crumb a { color: #cbd5e1; text-decoration: none; border-bottom: 1px solid rgba(203,213,225,0.45); }
+        .crumb a:hover { color: white; border-color: white; }
+        h3.h-ico { display: flex; align-items: center; gap: 12px; }
+        .h-ico-i { font-size: 20px; flex-shrink: 0; color: var(--blue); }
+        .h-ico-i.green { color: #15803d; }
+        .h-ico-i.amber { color: #b45309; }
+        .h-ico-i.red { color: #b91c1c; }
+        .fleet-feature-icon { background: none; width: 28px; height: auto; padding-top: 2px; font-size: 20px; }
     </style>
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://polyvalences.eu/"}, {"@type": "ListItem", "position": 2, "name": "Conciergerie à domicile", "item": "https://polyvalences.eu/conciergerie-particulier/"}]}
@@ -617,10 +624,7 @@
     </div>
     <div class="hero-inner">
         <div class="hero-content">
-            <div class="hero-badge">
-                <span class="hero-badge-dot"></span>
-                Service à domicile — Paris & IDF
-            </div>
+            <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>Conciergerie à domicile</span></nav>
             <h1>Entretien véhicule à domicile <em>à Paris</em></h1>
             <p class="hero-sub">
                 Vous êtes débordé entre le travail, la famille et les rendez-vous ? On récupère votre voiture, on gère le contrôle technique, la vidange ou les réparations, et on vous la ramène. Vous ne bougez pas.
@@ -714,18 +718,15 @@
         </div>
         <div class="usecases-grid">
             <div class="uc-card">
-                <div class="uc-icon blue"><i class="fas fa-clipboard-check"></i></div>
-                <h3>Contrôle technique</h3>
+                <h3 class="h-ico"><i class="fas fa-clipboard-check h-ico-i" aria-hidden="true"></i>Contrôle technique</h3>
                 <p>Votre CT arrive à échéance mais vous n'avez pas le temps de vous déplacer ? On récupère votre véhicule, on le fait passer au contrôle technique chez un centre agréé, et on vous le ramène avec le procès-verbal. C'est le cas d'usage le plus fréquent de notre conciergerie automobile pour particuliers à Paris.</p>
             </div>
             <div class="uc-card">
-                <div class="uc-icon green"><i class="fas fa-oil-can"></i></div>
-                <h3>Vidange & entretien courant</h3>
+                <h3 class="h-ico"><i class="fas fa-oil-can h-ico-i green" aria-hidden="true"></i>Vidange & entretien courant</h3>
                 <p>Vidange moteur, remplacement des filtres, liquide de frein, liquide de refroidissement. Tous les entretiens périodiques de votre véhicule sont pris en charge. Nos partenaires respectent les préconisations constructeur et utilisent des pièces de qualité. Vous n'avez qu'à nous dire quand on passe.</p>
             </div>
             <div class="uc-card">
-                <div class="uc-icon amber"><i class="fas fa-tire"></i></div>
-                <h3>Réparations & pneumatiques</h3>
+                <h3 class="h-ico"><i class="fas fa-car-side h-ico-i amber" aria-hidden="true"></i>Réparations & pneumatiques</h3>
                 <p>Changement de pneus, freins, amortisseurs, batterie, pare-brise : les réparations courantes sont couvertes par notre service. Décrivez le problème dans votre demande de devis, et nous organisons l'intervention adaptée chez le bon partenaire, sans que vous ayez à vous déplacer.</p>
             </div>
         </div>
@@ -741,33 +742,27 @@
         </div>
         <div class="avantages-grid">
             <div class="av-card">
-                <div class="av-icon"><i class="fas fa-clock"></i></div>
-                <h3>Gain de temps</h3>
+                <h3 class="h-ico"><i class="fas fa-clock h-ico-i" aria-hidden="true"></i>Gain de temps</h3>
                 <p>Plus besoin de poser une demi-journée pour emmener votre voiture au garage. On gère la logistique pendant que vous travaillez, profitez de votre famille ou prenez du temps pour vous. Votre temps est précieux, on le protège.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon green"><i class="fas fa-home"></i></div>
-                <h3>Sans se déplacer</h3>
+                <h3 class="h-ico"><i class="fas fa-home h-ico-i green" aria-hidden="true"></i>Sans se déplacer</h3>
                 <p>Récupération et restitution à l'adresse de votre choix : domicile, bureau, parking. Vous n'avez pas à vous organiser pour aller au garage ni à trouver quelqu'un pour vous ramener. Le service vient à vous.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon amber"><i class="fas fa-handshake"></i></div>
-                <h3>Partenaires agréés</h3>
+                <h3 class="h-ico"><i class="fas fa-handshake h-ico-i amber" aria-hidden="true"></i>Partenaires agréés</h3>
                 <p>Nous travaillons exclusivement avec des centres de contrôle technique et des garages agréés en Île-de-France. Les interventions sont réalisées dans les règles de l'art, avec des pièces conformes aux normes constructeur.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon"><i class="fas fa-camera"></i></div>
-                <h3>État des lieux complet</h3>
+                <h3 class="h-ico"><i class="fas fa-camera h-ico-i" aria-hidden="true"></i>État des lieux complet</h3>
                 <p>Avant la prise en charge et après la restitution, un état des lieux numérique est réalisé : photos, kilométrage, niveau de carburant. Vous disposez d'une preuve documentée de l'état de votre véhicule à chaque étape.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon green"><i class="fas fa-map-marker-alt"></i></div>
-                <h3>Paris & banlieue</h3>
+                <h3 class="h-ico"><i class="fas fa-map-marker-alt h-ico-i green" aria-hidden="true"></i>Paris & banlieue</h3>
                 <p>Notre service couvre Paris intra-muros et l'ensemble de la petite et grande couronne francilienne. Que vous soyez à Boulogne, Vincennes, Saint-Denis, Versailles ou Créteil, on se déplace chez vous.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon amber"><i class="fas fa-laptop"></i></div>
-                <h3>Suivi en ligne</h3>
+                <h3 class="h-ico"><i class="fas fa-laptop h-ico-i amber" aria-hidden="true"></i>Suivi en ligne</h3>
                 <p>Depuis votre espace client PolyValences, suivez l'avancement de votre intervention en temps réel. Consultez les états des lieux, téléchargez les documents et retrouvez l'historique complet de vos prestations.</p>
             </div>
         </div>

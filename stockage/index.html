@@ -259,11 +259,7 @@
             font-size: clamp(36px, 5vw, 56px);
             font-weight: 800; line-height: 1.1; margin-bottom: 20px;
         }
-        .hero h1 em {
-            font-style: normal;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
+        .hero h1 em { font-style: normal; color: #93c5fd; }
         .hero-sub {
             font-size: 18px; color: #94a3b8;
             margin-bottom: 36px; max-width: 600px; margin-inline: auto; line-height: 1.7;
@@ -557,6 +553,17 @@
             .footer-bottom { flex-direction: column; }
             .services-links-grid { grid-template-columns: 1fr; }
         }
+        /* Titres, fil d'Ariane et icones de cartes */
+        .crumb { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
+        .crumb > * + * { margin-left: 10px; }
+        .crumb a { color: #cbd5e1; text-decoration: none; border-bottom: 1px solid rgba(203,213,225,0.45); }
+        .crumb a:hover { color: white; border-color: white; }
+        h3.h-ico { display: flex; align-items: center; gap: 12px; }
+        .h-ico-i { font-size: 20px; flex-shrink: 0; color: var(--blue); }
+        .h-ico-i.green { color: #15803d; }
+        .h-ico-i.amber { color: #b45309; }
+        .h-ico-i.red { color: #b91c1c; }
+        .fleet-feature-icon { background: none; width: 28px; height: auto; padding-top: 2px; font-size: 20px; }
     </style>
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://polyvalences.eu/"}, {"@type": "ListItem", "position": 2, "name": "Stockage de véhicules", "item": "https://polyvalences.eu/stockage/"}]}
@@ -617,10 +624,7 @@
     </div>
     <div class="hero-inner">
         <div class="hero-content">
-            <div class="hero-badge">
-                <span class="hero-badge-dot"></span>
-                Île-de-France — Durée flexible
-            </div>
+            <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>Stockage de véhicules</span></nav>
             <h1>Stockage de véhicules temporaire en <em>site sécurisé</em></h1>
             <p class="hero-sub">
                 Confiez vos véhicules à un site surveillé en Île-de-France. Durée flexible, à la journée si besoin. Idéal pour les entreprises, concessions et gestionnaires de flotte.
@@ -714,18 +718,15 @@
         </div>
         <div class="usecases-grid">
             <div class="uc-card">
-                <div class="uc-icon blue"><i class="fas fa-building"></i></div>
-                <h3>Flottes d'entreprise</h3>
+                <h3 class="h-ico"><i class="fas fa-building h-ico-i" aria-hidden="true"></i>Flottes d'entreprise</h3>
                 <p>Vous réorganisez votre parc, vous déménagez vos locaux, ou vous avez un surplus temporaire de véhicules. Notre site sécurisé en Île-de-France vous offre la flexibilité dont vous avez besoin, le temps de finaliser votre logistique interne.</p>
             </div>
             <div class="uc-card">
-                <div class="uc-icon green"><i class="fas fa-car"></i></div>
-                <h3>Concessions automobiles</h3>
+                <h3 class="h-ico"><i class="fas fa-car h-ico-i green" aria-hidden="true"></i>Concessions automobiles</h3>
                 <p>Votre parc est saturé à l'arrivée d'un lot de véhicules neufs ou d'occasion ? Stockez-les temporairement chez nous en attendant leur préparation, leur immatriculation ou leur livraison au client final. Le convoyage aller-retour est inclus sur demande.</p>
             </div>
             <div class="uc-card">
-                <div class="uc-icon amber"><i class="fas fa-calendar-alt"></i></div>
-                <h3>Événements et saisonnier</h3>
+                <h3 class="h-ico"><i class="fas fa-calendar-alt h-ico-i amber" aria-hidden="true"></i>Événements et saisonnier</h3>
                 <p>Salon automobile, événement corporate, flotte saisonnière : stockez vos véhicules avant et après l'événement. Nous gérons la logistique d'acheminement et de restitution pour que vous vous concentriez sur l'essentiel.</p>
             </div>
         </div>
@@ -741,33 +742,27 @@
         </div>
         <div class="avantages-grid">
             <div class="av-card">
-                <div class="av-icon"><i class="fas fa-shield-alt"></i></div>
-                <h3>Site sécurisé</h3>
+                <h3 class="h-ico"><i class="fas fa-shield-alt h-ico-i" aria-hidden="true"></i>Site sécurisé</h3>
                 <p>Le site de stockage est clos, à accès restreint et bénéficie d'une surveillance régulière. Seules les personnes autorisées peuvent accéder aux véhicules stationnés.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon green"><i class="fas fa-clock"></i></div>
-                <h3>Durée flexible</h3>
+                <h3 class="h-ico"><i class="fas fa-clock h-ico-i green" aria-hidden="true"></i>Durée flexible</h3>
                 <p>Pas de durée minimum ni d'engagement. Vous pouvez stocker un véhicule une seule journée ou plusieurs mois. La durée s'adapte à votre besoin, pas l'inverse.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon amber"><i class="fas fa-truck"></i></div>
-                <h3>Convoyage intégré</h3>
+                <h3 class="h-ico"><i class="fas fa-truck h-ico-i amber" aria-hidden="true"></i>Convoyage intégré</h3>
                 <p>Besoin de faire acheminer un véhicule jusqu'au site ou de le récupérer à distance ? Notre service de convoyage prend le relais sans que vous ayez à mobiliser vos équipes.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon"><i class="fas fa-clipboard-check"></i></div>
-                <h3>État des lieux</h3>
+                <h3 class="h-ico"><i class="fas fa-clipboard-check h-ico-i" aria-hidden="true"></i>État des lieux</h3>
                 <p>Un état des lieux numérique complet est réalisé à l'entrée et à la sortie : photos, kilométrage, carburant, dommages. Vous disposez d'une preuve documentée de l'état du véhicule.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon green"><i class="fas fa-laptop"></i></div>
-                <h3>Suivi en ligne</h3>
+                <h3 class="h-ico"><i class="fas fa-laptop h-ico-i green" aria-hidden="true"></i>Suivi en ligne</h3>
                 <p>Depuis votre espace client PolyValences, consultez l'état de vos véhicules stockés, les états des lieux, et le suivi de vos demandes. Tout est centralisé et accessible 24h/24.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon amber"><i class="fas fa-calendar-day"></i></div>
-                <h3>Facturation à la journée</h3>
+                <h3 class="h-ico"><i class="fas fa-calendar-day h-ico-i amber" aria-hidden="true"></i>Facturation à la journée</h3>
                 <p>Le coût du stockage dépend de la durée effective et du type de véhicule. La facturation à la journée vous permet de maîtriser précisément votre budget, sans surprise.</p>
             </div>
         </div>

@@ -76,7 +76,7 @@
         .hero-badge-dot{width:8px;height:8px;border-radius:50%;background:#60a5fa;animation:pulse-dot 2s infinite}
         @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.4}}
         .hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1.1;margin-bottom:20px}
-        .hero h1 em{font-style:normal;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .hero h1 em{ font-style: normal; color: #93c5fd; }
         .hero-sub{font-size:18px;color:#94a3b8;margin-bottom:36px;max-width:600px;margin-inline:auto;line-height:1.7}
         .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
         .btn-primary{background:var(--blue);color:white;padding:16px 32px;border-radius:var(--radius);font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all 0.25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
@@ -190,6 +190,17 @@
         .footer-bottom a:hover{color:white}
         @media(max-width:1024px){.avantages-grid{grid-template-columns:1fr;max-width:500px;margin:0 auto}.alerts-grid{grid-template-columns:1fr;max-width:500px;margin:0 auto}.edl-grid{grid-template-columns:1fr;max-width:500px;margin:0 auto}.services-links-grid{grid-template-columns:repeat(2,1fr)}}
         @media(max-width:768px){.nav-links{display:none!important}.nav-burger{display:flex}.trust-inner{grid-template-columns:repeat(2,1fr)}.trust-item+.trust-item::before{display:none}.steps-grid{flex-direction:column}.step-card+.step-card::before{display:none}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.services-links-grid{grid-template-columns:1fr}.hero h1{font-size:32px}.hero-sub{font-size:16px}.alerts-section{padding:60px 24px}.avantages{padding:60px 24px}.devis-section{padding:60px 24px}.edl-section{padding:60px 24px}.faq{padding:60px 24px}}
+        /* Titres, fil d'Ariane et icones de cartes */
+        .crumb { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
+        .crumb > * + * { margin-left: 10px; }
+        .crumb a { color: #cbd5e1; text-decoration: none; border-bottom: 1px solid rgba(203,213,225,0.45); }
+        .crumb a:hover { color: white; border-color: white; }
+        h3.h-ico { display: flex; align-items: center; gap: 12px; }
+        .h-ico-i { font-size: 20px; flex-shrink: 0; color: var(--blue); }
+        .h-ico-i.green { color: #15803d; }
+        .h-ico-i.amber { color: #b45309; }
+        .h-ico-i.red { color: #b91c1c; }
+        .fleet-feature-icon { background: none; width: 28px; height: auto; padding-top: 2px; font-size: 20px; }
     </style>
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://polyvalences.eu/"}, {"@type": "ListItem", "position": 2, "name": "Espace client digital", "item": "https://polyvalences.eu/services/espace-client/"}]}
@@ -225,7 +236,7 @@
 <section class="hero">
     <div class="hero-bg"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="Tableau de bord gestion de flotte digitale" loading="eager"></div>
     <div class="hero-inner"><div class="hero-content">
-        <div class="hero-badge"><span class="hero-badge-dot"></span> Inclus avec chaque convoyage — sans surcoût</div>
+        <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>Espace client digital</span></nav>
         <h1>Votre espace client <em>gestion de flotte</em> digitale</h1>
         <p class="hero-sub">Alertes CT et entretien, états des lieux photo, devis en 30 secondes, facturation automatique. Tout est inclus.</p>
         <div class="hero-ctas">
@@ -249,23 +260,19 @@
     </div>
     <div class="alerts-grid">
         <div class="alert-card">
-            <div class="alert-card-icon red"><i class="fas fa-shield-halved"></i></div>
-            <h3>Alerte contrôle technique</h3>
+            <h3 class="h-ico"><i class="fas fa-shield-halved h-ico-i red" aria-hidden="true"></i>Alerte contrôle technique</h3>
             <p><span class="alert-dot red"></span> <strong>Rouge</strong> = contrôle technique expiré. Le véhicule n'est plus en règle et ne peut pas circuler légalement.<br><span class="alert-dot orange"></span> <strong>Orange</strong> = le CT expire dans moins d'un mois. Il est temps de prendre rendez-vous pour éviter toute immobilisation.</p>
         </div>
         <div class="alert-card">
-            <div class="alert-card-icon amber"><i class="fas fa-oil-can"></i></div>
-            <h3>Alerte révision et entretien</h3>
+            <h3 class="h-ico"><i class="fas fa-oil-can h-ico-i amber" aria-hidden="true"></i>Alerte révision et entretien</h3>
             <p><span class="alert-dot red"></span> <strong>Rouge</strong> = kilométrage ou date de révision dépassé. L'entretien est en retard.<br><span class="alert-dot orange"></span> <strong>Orange</strong> = révision à prévoir dans les 30 prochains jours ou les 5 000 prochains km. Anticipez pour éviter les pannes.</p>
         </div>
         <div class="alert-card">
-            <div class="alert-card-icon blue"><i class="fas fa-file-signature"></i></div>
-            <h3>Alerte devis en attente</h3>
+            <h3 class="h-ico"><i class="fas fa-file-signature h-ico-i" aria-hidden="true"></i>Alerte devis en attente</h3>
             <p>Recevez une notification dès qu'un devis attend votre validation. Consultez le détail du trajet, le montant et acceptez en un clic depuis votre espace. Aucun devis ne passe entre les mailles du filet.</p>
         </div>
         <div class="alert-card">
-            <div class="alert-card-icon green"><i class="fas fa-file-invoice-dollar"></i></div>
-            <h3>Alerte factures impayées</h3>
+            <h3 class="h-ico"><i class="fas fa-file-invoice-dollar h-ico-i green" aria-hidden="true"></i>Alerte factures impayées</h3>
             <p>Suivez les échéances de paiement de vos factures en temps réel. Identifiez immédiatement les factures en retard et gardez une visibilité complète sur votre comptabilité convoyage.</p>
         </div>
     </div>
@@ -277,12 +284,12 @@
         <p>Un outil de gestion de flotte automobile complet, inclus avec votre service de convoyage.</p>
     </div>
     <div class="avantages-grid">
-        <div class="av-card"><div class="av-icon"><i class="fas fa-car"></i></div><h3>Fiche véhicule complète</h3><p>Plaque d'immatriculation, marque, modèle, kilométrage, type de carburant et localisation. Toutes les informations de chaque véhicule centralisées dans une fiche claire et à jour.</p></div>
-        <div class="av-card"><div class="av-icon green"><i class="fas fa-circle-check"></i></div><h3>Statuts en temps réel</h3><p>Visualisez instantanément l'état de chaque véhicule : libre, affecté à un collaborateur, en réparation, en stockage ou en transit lors d'un convoyage.</p></div>
-        <div class="av-card"><div class="av-icon amber"><i class="fas fa-wrench"></i></div><h3>Historique maintenance</h3><p>Consultez l'historique complet des entretiens : date, type d'intervention, kilométrage, prestataire et pièces remplacées. Tout est tracé et archivé.</p></div>
-        <div class="av-card"><div class="av-icon"><i class="fas fa-user-tag"></i></div><h3>Affectation conducteurs</h3><p>Associez un conducteur à chaque véhicule avec un statut clair : actif, futur ou historique. Accédez au profil complet du conducteur affecté.</p></div>
-        <div class="av-card"><div class="av-icon green"><i class="fas fa-folder"></i></div><h3>Dossiers par site ou zone</h3><p>Regroupez vos véhicules par zone géographique, département ou site. Organisez votre flotte selon la structure de votre entreprise.</p></div>
-        <div class="av-card"><div class="av-icon amber"><i class="fas fa-building"></i></div><h3>Multi-entreprise</h3><p>Gérez les véhicules de plusieurs entités juridiques depuis un seul compte. Profil entreprise avec SIRET et gestion multi-utilisateurs.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-car h-ico-i" aria-hidden="true"></i>Fiche véhicule complète</h3><p>Plaque d'immatriculation, marque, modèle, kilométrage, type de carburant et localisation. Toutes les informations de chaque véhicule centralisées dans une fiche claire et à jour.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-circle-check h-ico-i green" aria-hidden="true"></i>Statuts en temps réel</h3><p>Visualisez instantanément l'état de chaque véhicule : libre, affecté à un collaborateur, en réparation, en stockage ou en transit lors d'un convoyage.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-wrench h-ico-i amber" aria-hidden="true"></i>Historique maintenance</h3><p>Consultez l'historique complet des entretiens : date, type d'intervention, kilométrage, prestataire et pièces remplacées. Tout est tracé et archivé.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-user-tag h-ico-i" aria-hidden="true"></i>Affectation conducteurs</h3><p>Associez un conducteur à chaque véhicule avec un statut clair : actif, futur ou historique. Accédez au profil complet du conducteur affecté.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-folder h-ico-i green" aria-hidden="true"></i>Dossiers par site ou zone</h3><p>Regroupez vos véhicules par zone géographique, département ou site. Organisez votre flotte selon la structure de votre entreprise.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-building h-ico-i amber" aria-hidden="true"></i>Multi-entreprise</h3><p>Gérez les véhicules de plusieurs entités juridiques depuis un seul compte. Profil entreprise avec SIRET et gestion multi-utilisateurs.</p></div>
     </div>
 </div></section>
 
@@ -317,23 +324,19 @@
     </div>
     <div class="edl-grid">
         <div class="edl-card">
-            <div class="edl-card-icon"><i class="fas fa-th-large"></i></div>
-            <h3>12 zones du véhicule photographiées</h3>
+            <h3 class="h-ico"><i class="fas fa-th-large h-ico-i" aria-hidden="true"></i>12 zones du véhicule photographiées</h3>
             <p>Le chauffeur professionnel photographie 12 zones distinctes du véhicule (avant, arrière, côtés, intérieur, tableau de bord, etc.) pour documenter précisément son état.</p>
         </div>
         <div class="edl-card">
-            <div class="edl-card-icon green"><i class="fas fa-signature"></i></div>
-            <h3>Signature électronique</h3>
+            <h3 class="h-ico"><i class="fas fa-signature h-ico-i green" aria-hidden="true"></i>Signature électronique</h3>
             <p>L'état des lieux est signé électroniquement par le chauffeur et par le client (ou son représentant). Les signatures sont horodatées et archivées.</p>
         </div>
         <div class="edl-card">
-            <div class="edl-card-icon amber"><i class="fas fa-clock"></i></div>
-            <h3>Contestation sous 2 heures</h3>
+            <h3 class="h-ico"><i class="fas fa-clock h-ico-i amber" aria-hidden="true"></i>Contestation sous 2 heures</h3>
             <p>Vous disposez d'un délai de 2 heures après réception de l'état des lieux pour le contester directement depuis votre espace client. La contestation est tracée et traitée par notre équipe.</p>
         </div>
         <div class="edl-card">
-            <div class="edl-card-icon red"><i class="fas fa-file-pdf"></i></div>
-            <h3>PDF professionnel archivé</h3>
+            <h3 class="h-ico"><i class="fas fa-file-pdf h-ico-i red" aria-hidden="true"></i>PDF professionnel archivé</h3>
             <p>Chaque état des lieux génère un document PDF professionnel avec les 12 photos, les annotations du chauffeur, les signatures et l'horodatage. Archivé et téléchargeable à tout moment.</p>
         </div>
     </div>

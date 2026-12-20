@@ -152,7 +152,7 @@
         .hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #60a5fa; animation: pulse-dot 2s infinite; }
         @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
         .hero h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
-        .hero h1 em { font-style: normal; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero h1 em { font-style: normal; color: #93c5fd; }
         .hero-sub { font-size: 18px; color: #94a3b8; margin-bottom: 36px; max-width: 600px; margin-inline: auto; line-height: 1.7; }
         .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
         .btn-primary { background: var(--blue); color: white; padding: 16px 32px; border-radius: var(--radius); font-size: 15px; font-weight: 700; border: none; cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
@@ -275,6 +275,17 @@
             .footer-bottom { flex-direction: column; }
             .services-links-grid { grid-template-columns: 1fr; }
         }
+        /* Titres, fil d'Ariane et icones de cartes */
+        .crumb { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
+        .crumb > * + * { margin-left: 10px; }
+        .crumb a { color: #cbd5e1; text-decoration: none; border-bottom: 1px solid rgba(203,213,225,0.45); }
+        .crumb a:hover { color: white; border-color: white; }
+        h3.h-ico { display: flex; align-items: center; gap: 12px; }
+        .h-ico-i { font-size: 20px; flex-shrink: 0; color: var(--blue); }
+        .h-ico-i.green { color: #15803d; }
+        .h-ico-i.amber { color: #b45309; }
+        .h-ico-i.red { color: #b91c1c; }
+        .fleet-feature-icon { background: none; width: 28px; height: auto; padding-top: 2px; font-size: 20px; }
     </style>
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://polyvalences.eu/"}, {"@type": "ListItem", "position": 2, "name": "Visiteurs médicaux", "item": "https://polyvalences.eu/services/visiteurs-medicaux/"}]}
@@ -322,7 +333,7 @@
     </div>
     <div class="hero-inner">
         <div class="hero-content">
-            <div class="hero-badge"><span class="hero-badge-dot"></span> Secteur santé & pharmaceutique</div>
+            <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>Visiteurs médicaux</span></nav>
             <h1>Convoyage de véhicules pour <em>visiteurs médicaux</em></h1>
             <p class="hero-sub">Vos visiteurs médicaux sur le terrain, leurs véhicules livrés à temps. France et Europe, à partir de 80€ HT.</p>
             <div class="hero-ctas">
@@ -385,33 +396,27 @@
         </div>
         <div class="avantages-grid">
             <div class="av-card">
-                <div class="av-icon"><i class="fas fa-bell"></i></div>
-                <h3>Alertes contrôle technique</h3>
+                <h3 class="h-ico"><i class="fas fa-bell h-ico-i" aria-hidden="true"></i>Alertes contrôle technique</h3>
                 <p>Alerte automatique quand le CT d'un véhicule de votre flotte approche de l'échéance ou est expiré. Aucun oubli possible.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon green"><i class="fas fa-oil-can"></i></div>
-                <h3>Alertes entretien & révision</h3>
+                <h3 class="h-ico"><i class="fas fa-oil-can h-ico-i green" aria-hidden="true"></i>Alertes entretien & révision</h3>
                 <p>Suivi par kilométrage et par date. Vous êtes alerté quand une révision approche ou est dépassée pour chaque véhicule de visiteur médical.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon amber"><i class="fas fa-calculator"></i></div>
-                <h3>Devis instantané</h3>
+                <h3 class="h-ico"><i class="fas fa-calculator h-ico-i amber" aria-hidden="true"></i>Devis instantané</h3>
                 <p>Simulateur de prix en ligne avec autocomplétion d'adresses. Estimation en 30 secondes, sans attente.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon"><i class="fas fa-camera"></i></div>
-                <h3>États des lieux photo</h3>
+                <h3 class="h-ico"><i class="fas fa-camera h-ico-i" aria-hidden="true"></i>États des lieux photo</h3>
                 <p>12 zones du véhicule photographiées au départ et à l'arrivée. Signature électronique et PDF archivé.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon green"><i class="fas fa-car"></i></div>
-                <h3>Suivi par véhicule</h3>
+                <h3 class="h-ico"><i class="fas fa-car h-ico-i green" aria-hidden="true"></i>Suivi par véhicule</h3>
                 <p>Fiche complète par véhicule : plaque, modèle, kilométrage, statut, affectation par visiteur médical, historique de maintenance.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon amber"><i class="fas fa-file-invoice"></i></div>
-                <h3>Facturation avec référence comptable</h3>
+                <h3 class="h-ico"><i class="fas fa-file-invoice h-ico-i amber" aria-hidden="true"></i>Facturation avec référence comptable</h3>
                 <p>Factures PDF auto-générées. Ajoutez votre centre de coût ou bon de commande pour simplifier le rapprochement comptable.</p>
             </div>
         </div>
@@ -426,18 +431,15 @@
         </div>
         <div class="usecases-grid">
             <div class="uc-card">
-                <div class="uc-icon blue"><i class="fas fa-map-marker-alt"></i></div>
-                <h3>Réaffectation régionale</h3>
+                <h3 class="h-ico"><i class="fas fa-map-marker-alt h-ico-i" aria-hidden="true"></i>Réaffectation régionale</h3>
                 <p>Un visiteur médical change de secteur géographique. Son véhicule doit suivre — ou un nouveau véhicule doit être acheminé vers sa nouvelle zone.</p>
             </div>
             <div class="uc-card">
-                <div class="uc-icon green"><i class="fas fa-undo"></i></div>
-                <h3>Retour de leasing</h3>
+                <h3 class="h-ico"><i class="fas fa-undo h-ico-i green" aria-hidden="true"></i>Retour de leasing</h3>
                 <p>Fin de contrat de location. Le véhicule doit être rapatrié chez le loueur. Le visiteur médical continue son activité avec le véhicule de remplacement.</p>
             </div>
             <div class="uc-card">
-                <div class="uc-icon amber"><i class="fas fa-exchange-alt"></i></div>
-                <h3>Remplacement véhicule</h3>
+                <h3 class="h-ico"><i class="fas fa-exchange-alt h-ico-i amber" aria-hidden="true"></i>Remplacement véhicule</h3>
                 <p>Nouveau véhicule à livrer, ancien à rapatrier. Le convoyage gère les deux sens pour que le visiteur médical ne soit jamais sans véhicule.</p>
             </div>
         </div>

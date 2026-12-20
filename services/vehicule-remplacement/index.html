@@ -74,7 +74,7 @@
         .hero-badge-dot{width:8px;height:8px;border-radius:50%;background:#60a5fa;animation:pulse-dot 2s infinite}
         @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.4}}
         .hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1.1;margin-bottom:20px}
-        .hero h1 em{font-style:normal;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .hero h1 em{ font-style: normal; color: #93c5fd; }
         .hero-sub{font-size:18px;color:#94a3b8;margin-bottom:36px;max-width:600px;margin-inline:auto;line-height:1.7}
         .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
         .btn-primary{background:var(--blue);color:white;padding:16px 32px;border-radius:var(--radius);font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all 0.25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
@@ -170,6 +170,17 @@
         .footer-bottom a:hover{color:white}
         @media(max-width:1024px){.avantages-grid{grid-template-columns:1fr;max-width:500px;margin:0 auto}.usecases-grid-2x2{grid-template-columns:1fr}.services-links-grid{grid-template-columns:repeat(2,1fr)}}
         @media(max-width:768px){.nav-links{display:none!important}.nav-burger{display:flex}.trust-inner{grid-template-columns:repeat(2,1fr)}.trust-item+.trust-item::before{display:none}.steps-grid{flex-direction:column}.step-card+.step-card::before{display:none}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.services-links-grid{grid-template-columns:1fr}}
+        /* Titres, fil d'Ariane et icones de cartes */
+        .crumb { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
+        .crumb > * + * { margin-left: 10px; }
+        .crumb a { color: #cbd5e1; text-decoration: none; border-bottom: 1px solid rgba(203,213,225,0.45); }
+        .crumb a:hover { color: white; border-color: white; }
+        h3.h-ico { display: flex; align-items: center; gap: 12px; }
+        .h-ico-i { font-size: 20px; flex-shrink: 0; color: var(--blue); }
+        .h-ico-i.green { color: #15803d; }
+        .h-ico-i.amber { color: #b45309; }
+        .h-ico-i.red { color: #b91c1c; }
+        .fleet-feature-icon { background: none; width: 28px; height: auto; padding-top: 2px; font-size: 20px; }
     </style>
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://polyvalences.eu/"}, {"@type": "ListItem", "position": 2, "name": "Véhicule de remplacement", "item": "https://polyvalences.eu/services/vehicule-remplacement/"}]}
@@ -205,7 +216,7 @@
 <section class="hero">
     <div class="hero-bg"><img src="https://images.unsplash.com/photo-1449965408869-ebd3fee20628?q=80&w=2070&auto=format&fit=crop" alt="Route livraison véhicule de remplacement" loading="eager"></div>
     <div class="hero-inner"><div class="hero-content">
-        <div class="hero-badge"><span class="hero-badge-dot"></span> Véhicule de remplacement — France & Europe</div>
+        <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>Véhicule de remplacement</span></nav>
         <h1>Livraison de <em>véhicules de remplacement</em></h1>
         <p class="hero-sub">Votre collaborateur ou client a besoin d'un véhicule rapidement ? Nous le livrons sur place. France et Europe, à partir de 80€ HT.</p>
         <div class="hero-ctas">
@@ -232,10 +243,10 @@
 <section class="usecases"><div class="usecases-inner">
     <div class="section-header"><h2>Pour qui ?</h2><p>Le convoyage de véhicule de remplacement concerne de nombreux acteurs.</p></div>
     <div class="usecases-grid-2x2">
-        <div class="uc-card"><div class="uc-icon blue"><i class="fas fa-building"></i></div><h3>Entreprises & gestionnaires de flotte</h3><p>Un collaborateur en panne ou dont le véhicule est au garage ? Nous livrons le véhicule de remplacement directement sur son lieu de travail ou à son domicile. Aucune interruption d'activité.</p></div>
-        <div class="uc-card"><div class="uc-icon green"><i class="fas fa-shield-alt"></i></div><h3>Assurances & sociétés d'assistance</h3><p>Mondiale Assistance, AXA Assistance, Europ Assistance, Allianz... polyvalences.eu peut intervenir pour le compte de compagnies d'assurance et de sociétés d'assistance routière pour acheminer un véhicule relais à l'assuré.</p></div>
-        <div class="uc-card"><div class="uc-icon amber"><i class="fas fa-key"></i></div><h3>Loueurs & leaseurs</h3><p>Livraison d'un véhicule de remplacement chez le client du loueur. Le véhicule est convoyé par un chauffeur professionnel avec état des lieux à l'arrivée.</p></div>
-        <div class="uc-card"><div class="uc-icon blue"><i class="fas fa-user"></i></div><h3>Particuliers</h3><p>Votre véhicule est en réparation ou au contrôle technique ? Nous livrons un véhicule de remplacement à votre domicile ou sur votre lieu de travail.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-building h-ico-i" aria-hidden="true"></i>Entreprises & gestionnaires de flotte</h3><p>Un collaborateur en panne ou dont le véhicule est au garage ? Nous livrons le véhicule de remplacement directement sur son lieu de travail ou à son domicile. Aucune interruption d'activité.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-shield-alt h-ico-i green" aria-hidden="true"></i>Assurances & sociétés d'assistance</h3><p>Mondiale Assistance, AXA Assistance, Europ Assistance, Allianz... polyvalences.eu peut intervenir pour le compte de compagnies d'assurance et de sociétés d'assistance routière pour acheminer un véhicule relais à l'assuré.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-key h-ico-i amber" aria-hidden="true"></i>Loueurs & leaseurs</h3><p>Livraison d'un véhicule de remplacement chez le client du loueur. Le véhicule est convoyé par un chauffeur professionnel avec état des lieux à l'arrivée.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-user h-ico-i" aria-hidden="true"></i>Particuliers</h3><p>Votre véhicule est en réparation ou au contrôle technique ? Nous livrons un véhicule de remplacement à votre domicile ou sur votre lieu de travail.</p></div>
     </div>
 </div></section>
 
@@ -251,12 +262,12 @@
 <section class="avantages" id="espace-client"><div class="avantages-inner">
     <div class="avantages-header"><h2>Suivez vos livraisons depuis votre espace client</h2><p>Toutes les fonctionnalités incluses, sans surcoût.</p></div>
     <div class="avantages-grid">
-        <div class="av-card"><div class="av-icon"><i class="fas fa-bell"></i></div><h3>Alertes contrôle technique</h3><p>Alerte automatique quand le CT d'un véhicule approche de l'échéance ou est expiré.</p></div>
-        <div class="av-card"><div class="av-icon green"><i class="fas fa-oil-can"></i></div><h3>Alertes entretien</h3><p>Suivi par kilométrage et par date. Alertes quand une révision est à prévoir ou dépassée.</p></div>
-        <div class="av-card"><div class="av-icon amber"><i class="fas fa-calculator"></i></div><h3>Devis instantané</h3><p>Simulateur avec autocomplétion d'adresses. Estimation en 30 secondes.</p></div>
-        <div class="av-card"><div class="av-icon"><i class="fas fa-camera"></i></div><h3>États des lieux photo</h3><p>12 zones photographiées, signature électronique, PDF archivé.</p></div>
-        <div class="av-card"><div class="av-icon green"><i class="fas fa-car"></i></div><h3>Suivi véhicules</h3><p>Fiche complète par véhicule, statuts, affectation conducteur, historique maintenance.</p></div>
-        <div class="av-card"><div class="av-icon amber"><i class="fas fa-file-invoice"></i></div><h3>Facturation</h3><p>Factures PDF auto-générées avec référence comptable.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-bell h-ico-i" aria-hidden="true"></i>Alertes contrôle technique</h3><p>Alerte automatique quand le CT d'un véhicule approche de l'échéance ou est expiré.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-oil-can h-ico-i green" aria-hidden="true"></i>Alertes entretien</h3><p>Suivi par kilométrage et par date. Alertes quand une révision est à prévoir ou dépassée.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-calculator h-ico-i amber" aria-hidden="true"></i>Devis instantané</h3><p>Simulateur avec autocomplétion d'adresses. Estimation en 30 secondes.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-camera h-ico-i" aria-hidden="true"></i>États des lieux photo</h3><p>12 zones photographiées, signature électronique, PDF archivé.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-car h-ico-i green" aria-hidden="true"></i>Suivi véhicules</h3><p>Fiche complète par véhicule, statuts, affectation conducteur, historique maintenance.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-file-invoice h-ico-i amber" aria-hidden="true"></i>Facturation</h3><p>Factures PDF auto-générées avec référence comptable.</p></div>
     </div>
 </div></section>
 

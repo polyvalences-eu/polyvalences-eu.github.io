@@ -98,7 +98,7 @@
         .hero-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #60a5fa; animation: pulse-dot 2s infinite; }
         @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
         .hero h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
-        .hero h1 em { font-style: normal; background: linear-gradient(135deg, #60a5fa, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero h1 em { font-style: normal; color: #93c5fd; }
         .hero-sub { font-size: 18px; color: #94a3b8; margin-bottom: 36px; max-width: 600px; margin-inline: auto; line-height: 1.7; }
         .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
         .btn-primary { background: var(--blue); color: white; padding: 16px 32px; border-radius: var(--radius); font-size: 15px; font-weight: 700; border: none; cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
@@ -194,6 +194,17 @@
         .footer-bottom a:hover { color: white; }
         @media (max-width: 1024px) { .avantages-grid, .usecases-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; } .services-links-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) { .nav-links { display: none !important; } .nav-burger { display: flex; } .trust-inner { grid-template-columns: repeat(2, 1fr); } .trust-item + .trust-item::before { display: none; } .steps-grid { flex-direction: column; } .step-card + .step-card::before { display: none; } .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; } .services-links-grid { grid-template-columns: 1fr; } }
+        /* Titres, fil d'Ariane et icones de cartes */
+        .crumb { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
+        .crumb > * + * { margin-left: 10px; }
+        .crumb a { color: #cbd5e1; text-decoration: none; border-bottom: 1px solid rgba(203,213,225,0.45); }
+        .crumb a:hover { color: white; border-color: white; }
+        h3.h-ico { display: flex; align-items: center; gap: 12px; }
+        .h-ico-i { font-size: 20px; flex-shrink: 0; color: var(--blue); }
+        .h-ico-i.green { color: #15803d; }
+        .h-ico-i.amber { color: #b45309; }
+        .h-ico-i.red { color: #b91c1c; }
+        .fleet-feature-icon { background: none; width: 28px; height: auto; padding-top: 2px; font-size: 20px; }
     </style>
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://polyvalences.eu/"}, {"@type": "ListItem", "position": 2, "name": "Transfert inter-sites", "item": "https://polyvalences.eu/services/transfert-inter-sites/"}]}
@@ -232,7 +243,7 @@
 <section class="hero">
     <div class="hero-bg"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" alt="Immeubles bureaux entreprise multi-sites" loading="eager"></div>
     <div class="hero-inner"><div class="hero-content">
-        <div class="hero-badge"><span class="hero-badge-dot"></span> Transfert inter-sites — France & Europe</div>
+        <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>Transfert inter-sites</span></nav>
         <h1>Transfert de véhicules <em>inter-sites</em> pour entreprises</h1>
         <p class="hero-sub">Réaffectez vos véhicules entre sites sans mobiliser vos équipes. France et Europe, à partir de 80€ HT.</p>
         <div class="hero-ctas">
@@ -269,21 +280,21 @@
 <section class="avantages" id="espace-client"><div class="avantages-inner">
     <div class="avantages-header"><h2>Gérez vos transferts depuis votre espace client</h2><p>Toutes les fonctionnalités incluses, sans surcoût.</p></div>
     <div class="avantages-grid">
-        <div class="av-card"><div class="av-icon"><i class="fas fa-bell"></i></div><h3>Alertes contrôle technique</h3><p>Alerte automatique quand le CT d'un véhicule approche de l'échéance ou est expiré. Anticipez les mouvements de véhicules.</p></div>
-        <div class="av-card"><div class="av-icon green"><i class="fas fa-oil-can"></i></div><h3>Alertes entretien & révision</h3><p>Suivi par kilométrage et par date. Vous êtes alerté quand une révision est à prévoir ou est dépassée.</p></div>
-        <div class="av-card"><div class="av-icon amber"><i class="fas fa-calculator"></i></div><h3>Devis instantané</h3><p>Simulateur de prix en ligne avec autocomplétion d'adresses. Estimation en 30 secondes, sans attente.</p></div>
-        <div class="av-card"><div class="av-icon"><i class="fas fa-camera"></i></div><h3>États des lieux photo</h3><p>12 zones du véhicule photographiées au départ et à l'arrivée. Signature électronique et PDF archivé.</p></div>
-        <div class="av-card"><div class="av-icon green"><i class="fas fa-folder"></i></div><h3>Dossiers par site</h3><p>Regroupez vos véhicules par site, zone géographique ou département. Visualisez votre parc par implantation.</p></div>
-        <div class="av-card"><div class="av-icon amber"><i class="fas fa-file-invoice"></i></div><h3>Facturation centralisée</h3><p>Factures PDF auto-générées. Référence comptable par site ou centre de coût pour simplifier le rapprochement.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-bell h-ico-i" aria-hidden="true"></i>Alertes contrôle technique</h3><p>Alerte automatique quand le CT d'un véhicule approche de l'échéance ou est expiré. Anticipez les mouvements de véhicules.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-oil-can h-ico-i green" aria-hidden="true"></i>Alertes entretien & révision</h3><p>Suivi par kilométrage et par date. Vous êtes alerté quand une révision est à prévoir ou est dépassée.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-calculator h-ico-i amber" aria-hidden="true"></i>Devis instantané</h3><p>Simulateur de prix en ligne avec autocomplétion d'adresses. Estimation en 30 secondes, sans attente.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-camera h-ico-i" aria-hidden="true"></i>États des lieux photo</h3><p>12 zones du véhicule photographiées au départ et à l'arrivée. Signature électronique et PDF archivé.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-folder h-ico-i green" aria-hidden="true"></i>Dossiers par site</h3><p>Regroupez vos véhicules par site, zone géographique ou département. Visualisez votre parc par implantation.</p></div>
+        <div class="av-card"><h3 class="h-ico"><i class="fas fa-file-invoice h-ico-i amber" aria-hidden="true"></i>Facturation centralisée</h3><p>Factures PDF auto-générées. Référence comptable par site ou centre de coût pour simplifier le rapprochement.</p></div>
     </div>
 </div></section>
 
 <section class="usecases"><div class="usecases-inner">
     <div class="section-header"><h2>Quand transférer un véhicule entre sites ?</h2><p>Les situations les plus courantes qui nécessitent un transfert inter-sites.</p></div>
     <div class="usecases-grid">
-        <div class="uc-card"><div class="uc-icon blue"><i class="fas fa-building"></i></div><h3>Réorganisation</h3><p>Ouverture, fermeture ou fusion de sites. Les véhicules doivent être redistribués entre les implantations restantes ou nouvelles.</p></div>
-        <div class="uc-card"><div class="uc-icon green"><i class="fas fa-user-tie"></i></div><h3>Mobilité interne</h3><p>Un collaborateur est muté sur un autre site. Son véhicule de fonction doit suivre, ou un véhicule local doit être mis à disposition.</p></div>
-        <div class="uc-card"><div class="uc-icon amber"><i class="fas fa-calendar-alt"></i></div><h3>Rééquilibrage saisonnier</h3><p>Certaines agences ou régions ont besoin de renfort temporaire. Les véhicules sont déplacés selon la charge d'activité.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-building h-ico-i" aria-hidden="true"></i>Réorganisation</h3><p>Ouverture, fermeture ou fusion de sites. Les véhicules doivent être redistribués entre les implantations restantes ou nouvelles.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-user-tie h-ico-i green" aria-hidden="true"></i>Mobilité interne</h3><p>Un collaborateur est muté sur un autre site. Son véhicule de fonction doit suivre, ou un véhicule local doit être mis à disposition.</p></div>
+        <div class="uc-card"><h3 class="h-ico"><i class="fas fa-calendar-alt h-ico-i amber" aria-hidden="true"></i>Rééquilibrage saisonnier</h3><p>Certaines agences ou régions ont besoin de renfort temporaire. Les véhicules sont déplacés selon la charge d'activité.</p></div>
     </div>
 </div></section>
 

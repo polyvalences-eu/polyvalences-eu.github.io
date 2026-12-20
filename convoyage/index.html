@@ -258,11 +258,7 @@
             font-size: clamp(36px, 5vw, 56px);
             font-weight: 800; line-height: 1.1; margin-bottom: 20px;
         }
-        .hero h1 em {
-            font-style: normal;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
+        .hero h1 em { font-style: normal; color: #93c5fd; }
         .hero-sub {
             font-size: 18px; color: #94a3b8;
             margin-bottom: 36px; max-width: 600px; margin-inline: auto; line-height: 1.7;
@@ -556,6 +552,17 @@
             .footer-bottom { flex-direction: column; }
             .services-links-grid { grid-template-columns: 1fr; }
         }
+        /* Titres, fil d'Ariane et icones de cartes */
+        .crumb { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
+        .crumb > * + * { margin-left: 10px; }
+        .crumb a { color: #cbd5e1; text-decoration: none; border-bottom: 1px solid rgba(203,213,225,0.45); }
+        .crumb a:hover { color: white; border-color: white; }
+        h3.h-ico { display: flex; align-items: center; gap: 12px; }
+        .h-ico-i { font-size: 20px; flex-shrink: 0; color: var(--blue); }
+        .h-ico-i.green { color: #15803d; }
+        .h-ico-i.amber { color: #b45309; }
+        .h-ico-i.red { color: #b91c1c; }
+        .fleet-feature-icon { background: none; width: 28px; height: auto; padding-top: 2px; font-size: 20px; }
     </style>
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://polyvalences.eu/"}, {"@type": "ListItem", "position": 2, "name": "Convoyage automobile", "item": "https://polyvalences.eu/convoyage/"}]}
@@ -616,10 +623,7 @@
     </div>
     <div class="hero-inner">
         <div class="hero-content">
-            <div class="hero-badge">
-                <span class="hero-badge-dot"></span>
-                Depuis 2009 — France & Europe
-            </div>
+            <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>Convoyage automobile</span></nav>
             <h1>Convoyage automobile en <em>France & Europe</em></h1>
             <p class="hero-sub">
                 Votre véhicule récupéré et livré à destination par un chauffeur professionnel. Porte-à-porte, assuré, avec état des lieux complet au départ et à l'arrivée.
@@ -713,18 +717,15 @@
         </div>
         <div class="usecases-grid">
             <div class="uc-card">
-                <div class="uc-icon blue"><i class="fas fa-user"></i></div>
-                <h3>Particuliers</h3>
+                <h3 class="h-ico"><i class="fas fa-user h-ico-i" aria-hidden="true"></i>Particuliers</h3>
                 <p>Vous déménagez et devez déplacer votre voiture ? Vous avez acheté un véhicule à distance ? Un convoyeur professionnel s'occupe du trajet pendant que vous vous concentrez sur l'essentiel.</p>
             </div>
             <div class="uc-card">
-                <div class="uc-icon green"><i class="fas fa-building"></i></div>
-                <h3>Concessions & loueurs</h3>
+                <h3 class="h-ico"><i class="fas fa-building h-ico-i green" aria-hidden="true"></i>Concessions & loueurs</h3>
                 <p>Rapatriement après vente, livraison client, restitution de véhicules de location. Le convoyage vous évite d'immobiliser vos équipes sur des trajets non productifs.</p>
             </div>
             <div class="uc-card">
-                <div class="uc-icon amber"><i class="fas fa-cars"></i></div>
-                <h3>Gestionnaires de flotte</h3>
+                <h3 class="h-ico"><i class="fas fa-car h-ico-i amber" aria-hidden="true"></i>Gestionnaires de flotte</h3>
                 <p>Réaffectation de véhicules entre sites, relocalisation saisonnière, acheminement vers le contrôle technique ou l'entretien. Gérez tout depuis votre espace en ligne.</p>
             </div>
         </div>
@@ -740,33 +741,27 @@
         </div>
         <div class="avantages-grid">
             <div class="av-card">
-                <div class="av-icon"><i class="fas fa-shield-alt"></i></div>
-                <h3>Assurance tous risques</h3>
+                <h3 class="h-ico"><i class="fas fa-shield-alt h-ico-i" aria-hidden="true"></i>Assurance tous risques</h3>
                 <p>Votre véhicule est couvert pendant toute la durée du convoyage. En cas de problème, notre assurance prend en charge les dommages constatés.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon green"><i class="fas fa-clipboard-check"></i></div>
-                <h3>État des lieux numérique</h3>
+                <h3 class="h-ico"><i class="fas fa-clipboard-check h-ico-i green" aria-hidden="true"></i>État des lieux numérique</h3>
                 <p>Photos, kilométrage, carburant, dommages : un EDL complet est réalisé au départ et à l'arrivée. Vous recevez un PDF signé dans votre espace.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon amber"><i class="fas fa-bolt"></i></div>
-                <h3>Devis instantané en ligne</h3>
+                <h3 class="h-ico"><i class="fas fa-bolt h-ico-i amber" aria-hidden="true"></i>Devis instantané en ligne</h3>
                 <p>Notre simulateur calcule le coût de votre convoyage en temps réel. Pas d'attente, pas de surprise. Vous validez uniquement si le montant vous convient.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon"><i class="fas fa-map-marked-alt"></i></div>
-                <h3>France & Europe</h3>
+                <h3 class="h-ico"><i class="fas fa-map-marked-alt h-ico-i" aria-hidden="true"></i>France & Europe</h3>
                 <p>Paris, Lyon, Marseille, Bordeaux, mais aussi Barcelone, Bruxelles, Amsterdam. Notre réseau couvre la France entière et les principales villes européennes.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon green"><i class="fas fa-user-check"></i></div>
-                <h3>Chauffeurs vérifiés</h3>
+                <h3 class="h-ico"><i class="fas fa-user-check h-ico-i green" aria-hidden="true"></i>Chauffeurs vérifiés</h3>
                 <p>Chaque chauffeur-convoyeur est sélectionné, vérifié (pièce d'identité, permis, assurance RC Pro) et noté sur sa fiabilité après chaque mission.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon amber"><i class="fas fa-laptop"></i></div>
-                <h3>Suivi en ligne</h3>
+                <h3 class="h-ico"><i class="fas fa-laptop h-ico-i amber" aria-hidden="true"></i>Suivi en ligne</h3>
                 <p>Depuis votre espace client, suivez vos convoyages en temps réel : statut de la mission, états des lieux, factures. Tout est centralisé et accessible 24h/24.</p>
             </div>
         </div>

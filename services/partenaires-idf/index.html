@@ -74,7 +74,7 @@
         .hero-badge-dot{width:8px;height:8px;border-radius:50%;background:#60a5fa;animation:pulse-dot 2s infinite}
         @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.4}}
         .hero h1{font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1.1;margin-bottom:20px}
-        .hero h1 em{font-style:normal;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .hero h1 em{ font-style: normal; color: #93c5fd; }
         .hero-sub{font-size:18px;color:#94a3b8;margin-bottom:36px;max-width:620px;margin-inline:auto;line-height:1.7}
         .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
         .btn-primary{background:var(--blue);color:white;padding:16px 32px;border-radius:var(--radius);font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all 0.25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
@@ -172,6 +172,17 @@
         .footer-bottom a:hover{color:white}
         @media(max-width:1024px){.zones-grid{grid-template-columns:1fr}.services-grid{grid-template-columns:1fr;max-width:500px;margin:0 auto}.services-links-grid{grid-template-columns:repeat(2,1fr)}}
         @media(max-width:768px){.nav-links{display:none!important}.nav-burger{display:flex}.trust-inner{grid-template-columns:repeat(2,1fr)}.trust-item+.trust-item::before{display:none}.steps-grid{flex-direction:column}.step-card+.step-card::before{display:none}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.services-links-grid{grid-template-columns:1fr}}
+        /* Titres, fil d'Ariane et icones de cartes */
+        .crumb { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
+        .crumb > * + * { margin-left: 10px; }
+        .crumb a { color: #cbd5e1; text-decoration: none; border-bottom: 1px solid rgba(203,213,225,0.45); }
+        .crumb a:hover { color: white; border-color: white; }
+        h3.h-ico { display: flex; align-items: center; gap: 12px; }
+        .h-ico-i { font-size: 20px; flex-shrink: 0; color: var(--blue); }
+        .h-ico-i.green { color: #15803d; }
+        .h-ico-i.amber { color: #b45309; }
+        .h-ico-i.red { color: #b91c1c; }
+        .fleet-feature-icon { background: none; width: 28px; height: auto; padding-top: 2px; font-size: 20px; }
     </style>
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://polyvalences.eu/"}, {"@type": "ListItem", "position": 2, "name": "Conciergerie Paris Ouest", "item": "https://polyvalences.eu/services/partenaires-idf/"}]}
@@ -207,7 +218,7 @@
 <section class="hero">
     <div class="hero-bg"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" alt="Tours bureaux quartier affaires Paris Ouest La Défense" loading="eager"></div>
     <div class="hero-inner"><div class="hero-content">
-        <div class="hero-badge"><span class="hero-badge-dot"></span> Paris Ouest, 92, 78 & Argenteuil</div>
+        <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>Conciergerie Paris Ouest</span></nav>
         <h1>Conciergerie automobile <em>Paris Ouest & 92</em></h1>
         <p class="hero-sub">On récupère votre véhicule au bureau, on l'emmène chez nos partenaires pour le CT ou l'entretien, on vous le ramène. Vous ne bougez pas. Zéro RTT, zéro contrainte.</p>
         <div class="hero-ctas">
@@ -237,19 +248,19 @@
 <section class="zones" id="zones"><div class="zones-inner">
     <div class="section-header"><h2>Nos zones d'intervention</h2><p>Uniquement proposé pour : secteur Ouest de Paris, 92, 78 et villes proches Argenteuil.</p></div>
     <div class="zones-grid">
-        <div class="zone-card"><div class="zone-icon blue"><i class="fas fa-map-marker-alt"></i></div><h3>Paris Ouest</h3><p>Les arrondissements de l'ouest parisien, proches des quartiers d'affaires et des sièges sociaux.</p><div class="zone-cities">7ème, 15ème, 16ème arrondissements</div></div>
-        <div class="zone-card"><div class="zone-icon green"><i class="fas fa-map-marker-alt"></i></div><h3>Hauts-de-Seine (92)</h3><p>Le poumon économique de l'ouest parisien. Couverture renforcée sur les zones d'activité et quartiers d'affaires.</p><div class="zone-cities">Issy-les-Moulineaux, Boulogne-Billancourt, Neuilly-sur-Seine, La Défense (Puteaux, Courbevoie, Nanterre)</div></div>
-        <div class="zone-card"><div class="zone-icon amber"><i class="fas fa-map-marker-alt"></i></div><h3>Yvelines (78)</h3><p>L'ouest francilien, de Versailles à Saint-Germain-en-Laye. Interventions sur les principales villes du département.</p><div class="zone-cities">Versailles, Saint-Germain-en-Laye, Le Chesnay, Le Vésinet, Chatou</div></div>
-        <div class="zone-card"><div class="zone-icon blue"><i class="fas fa-map-marker-alt"></i></div><h3>Villes proches</h3><p>Nous intervenons également sur les villes proches de notre zone, notamment au nord-ouest de Paris.</p><div class="zone-cities">Argenteuil et communes voisines</div></div>
+        <div class="zone-card"><h3 class="h-ico"><i class="fas fa-map-marker-alt h-ico-i" aria-hidden="true"></i>Paris Ouest</h3><p>Les arrondissements de l'ouest parisien, proches des quartiers d'affaires et des sièges sociaux.</p><div class="zone-cities">7ème, 15ème, 16ème arrondissements</div></div>
+        <div class="zone-card"><h3 class="h-ico"><i class="fas fa-map-marker-alt h-ico-i green" aria-hidden="true"></i>Hauts-de-Seine (92)</h3><p>Le poumon économique de l'ouest parisien. Couverture renforcée sur les zones d'activité et quartiers d'affaires.</p><div class="zone-cities">Issy-les-Moulineaux, Boulogne-Billancourt, Neuilly-sur-Seine, La Défense (Puteaux, Courbevoie, Nanterre)</div></div>
+        <div class="zone-card"><h3 class="h-ico"><i class="fas fa-map-marker-alt h-ico-i amber" aria-hidden="true"></i>Yvelines (78)</h3><p>L'ouest francilien, de Versailles à Saint-Germain-en-Laye. Interventions sur les principales villes du département.</p><div class="zone-cities">Versailles, Saint-Germain-en-Laye, Le Chesnay, Le Vésinet, Chatou</div></div>
+        <div class="zone-card"><h3 class="h-ico"><i class="fas fa-map-marker-alt h-ico-i" aria-hidden="true"></i>Villes proches</h3><p>Nous intervenons également sur les villes proches de notre zone, notamment au nord-ouest de Paris.</p><div class="zone-cities">Argenteuil et communes voisines</div></div>
     </div>
 </div></section>
 
 <section class="services-section"><div class="services-section-inner">
     <div class="section-header"><h2>Nos prestations chez nos partenaires</h2><p>Contrôle technique, entretien et réparations réalisés par des professionnels agréés.</p></div>
     <div class="services-grid">
-        <div class="srv-card"><div class="srv-icon"><i class="fas fa-clipboard-check"></i></div><h3>Contrôle technique</h3><p>CT réalisé chez un centre agréé. Résultat transmis par email. Si contre-visite nécessaire, nous gérons aussi le second passage.</p></div>
-        <div class="srv-card"><div class="srv-icon green"><i class="fas fa-oil-can"></i></div><h3>Entretien & révision</h3><p>Vidange, filtres, freins, pneus, courroie, liquides... Entretien courant réalisé chez nos garages partenaires selon les préconisations constructeur.</p></div>
-        <div class="srv-card"><div class="srv-icon amber"><i class="fas fa-wrench"></i></div><h3>Réparations courantes</h3><p>Diagnostic et réparations courantes. Un devis préalable vous est systématiquement communiqué avant toute intervention. Aucune surprise.</p></div>
+        <div class="srv-card"><h3 class="h-ico"><i class="fas fa-clipboard-check h-ico-i" aria-hidden="true"></i>Contrôle technique</h3><p>CT réalisé chez un centre agréé. Résultat transmis par email. Si contre-visite nécessaire, nous gérons aussi le second passage.</p></div>
+        <div class="srv-card"><h3 class="h-ico"><i class="fas fa-oil-can h-ico-i green" aria-hidden="true"></i>Entretien & révision</h3><p>Vidange, filtres, freins, pneus, courroie, liquides... Entretien courant réalisé chez nos garages partenaires selon les préconisations constructeur.</p></div>
+        <div class="srv-card"><h3 class="h-ico"><i class="fas fa-wrench h-ico-i amber" aria-hidden="true"></i>Réparations courantes</h3><p>Diagnostic et réparations courantes. Un devis préalable vous est systématiquement communiqué avant toute intervention. Aucune surprise.</p></div>
     </div>
 </div></section>
 

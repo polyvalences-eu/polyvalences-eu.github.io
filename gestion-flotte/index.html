@@ -259,11 +259,7 @@
             font-size: clamp(36px, 5vw, 56px);
             font-weight: 800; line-height: 1.1; margin-bottom: 20px;
         }
-        .hero h1 em {
-            font-style: normal;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
+        .hero h1 em { font-style: normal; color: #93c5fd; }
         .hero-sub {
             font-size: 18px; color: #94a3b8;
             margin-bottom: 36px; max-width: 600px; margin-inline: auto; line-height: 1.7;
@@ -557,6 +553,17 @@
             .footer-bottom { flex-direction: column; }
             .services-links-grid { grid-template-columns: 1fr; }
         }
+        /* Titres, fil d'Ariane et icones de cartes */
+        .crumb { font-size: 14px; color: #cbd5e1; margin-bottom: 22px; }
+        .crumb > * + * { margin-left: 10px; }
+        .crumb a { color: #cbd5e1; text-decoration: none; border-bottom: 1px solid rgba(203,213,225,0.45); }
+        .crumb a:hover { color: white; border-color: white; }
+        h3.h-ico { display: flex; align-items: center; gap: 12px; }
+        .h-ico-i { font-size: 20px; flex-shrink: 0; color: var(--blue); }
+        .h-ico-i.green { color: #15803d; }
+        .h-ico-i.amber { color: #b45309; }
+        .h-ico-i.red { color: #b91c1c; }
+        .fleet-feature-icon { background: none; width: 28px; height: auto; padding-top: 2px; font-size: 20px; }
     </style>
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://polyvalences.eu/"}, {"@type": "ListItem", "position": 2, "name": "Gestion de flotte", "item": "https://polyvalences.eu/gestion-flotte/"}]}
@@ -617,10 +624,7 @@
     </div>
     <div class="hero-inner">
         <div class="hero-content">
-            <div class="hero-badge">
-                <span class="hero-badge-dot"></span>
-                Outil gratuit &#8212; Pour nos clients
-            </div>
+            <nav class="crumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><span>Gestion de flotte</span></nav>
             <h1>Gestion de flotte automobile pour <em>PME</em></h1>
             <p class="hero-sub">
                 Centralisez le suivi de tous vos v&#233;hicules dans un espace unique. Entretiens, relocalisations, &#233;tats des lieux : tout votre parc automobile accessible en quelques clics.
@@ -714,18 +718,15 @@
         </div>
         <div class="features-grid">
             <div class="feat-card">
-                <div class="feat-icon blue"><i class="fas fa-car"></i></div>
-                <h3>Suivi des v&#233;hicules</h3>
+                <h3 class="h-ico"><i class="fas fa-car h-ico-i" aria-hidden="true"></i>Suivi des v&#233;hicules</h3>
                 <p>Fiche d&#233;taill&#233;e pour chaque v&#233;hicule : immatriculation, marque, mod&#232;le, VIN, date de mise en circulation, affectation. Visualisez l&#8217;&#233;tat de votre parc en un coup d&#8217;&#339;il et identifiez rapidement les v&#233;hicules qui n&#233;cessitent une intervention. L&#8217;historique complet des missions et des entretiens est rattach&#233; &#224; chaque fiche.</p>
             </div>
             <div class="feat-card">
-                <div class="feat-icon green"><i class="fas fa-route"></i></div>
-                <h3>Convoyage int&#233;gr&#233;</h3>
+                <h3 class="h-ico"><i class="fas fa-route h-ico-i green" aria-hidden="true"></i>Convoyage int&#233;gr&#233;</h3>
                 <p>Besoin de relocaliser un v&#233;hicule entre deux sites, de l&#8217;acheminer vers le contr&#244;le technique ou de le livrer &#224; un collaborateur ? Lancez une demande de convoyage directement depuis votre espace flotte. Un chauffeur professionnel prend en charge le d&#233;placement, avec &#233;tat des lieux au d&#233;part et &#224; l&#8217;arriv&#233;e.</p>
             </div>
             <div class="feat-card">
-                <div class="feat-icon amber"><i class="fas fa-clipboard-check"></i></div>
-                <h3>&#201;tats des lieux num&#233;riques</h3>
+                <h3 class="h-ico"><i class="fas fa-clipboard-check h-ico-i amber" aria-hidden="true"></i>&#201;tats des lieux num&#233;riques</h3>
                 <p>Chaque mission g&#233;n&#232;re un &#233;tat des lieux num&#233;rique complet : photos du v&#233;hicule sous tous les angles, relev&#233; kilom&#233;trique, niveau de carburant, constat de dommages &#233;ventuels, signatures &#233;lectroniques. Le PDF est consultable en permanence depuis la fiche v&#233;hicule. Tra&#231;abilit&#233; totale pour votre parc.</p>
             </div>
         </div>
@@ -741,33 +742,27 @@
         </div>
         <div class="avantages-grid">
             <div class="av-card">
-                <div class="av-icon"><i class="fas fa-gift"></i></div>
-                <h3>Gratuit pour nos clients</h3>
+                <h3 class="h-ico"><i class="fas fa-gift h-ico-i" aria-hidden="true"></i>Gratuit pour nos clients</h3>
                 <p>L&#8217;espace flotte est inclus pour tous les clients PolyValences. Pas d&#8217;abonnement, pas de frais cach&#233;s. Vous b&#233;n&#233;ficiez de l&#8217;outil de gestion de parc d&#232;s lors que vous utilisez nos services de convoyage ou de conciergerie.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon green"><i class="fas fa-infinity"></i></div>
-                <h3>V&#233;hicules illimit&#233;s</h3>
+                <h3 class="h-ico"><i class="fas fa-infinity h-ico-i green" aria-hidden="true"></i>V&#233;hicules illimit&#233;s</h3>
                 <p>Que vous g&#233;riez 5 ou 500 v&#233;hicules, il n&#8217;y a aucune limite sur le nombre de fiches. L&#8217;espace flotte s&#8217;adapte &#224; la taille de votre parc et &#233;volue avec votre entreprise sans jamais vous contraindre.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon amber"><i class="fas fa-calculator"></i></div>
-                <h3>Simulateur de trajets</h3>
+                <h3 class="h-ico"><i class="fas fa-calculator h-ico-i amber" aria-hidden="true"></i>Simulateur de trajets</h3>
                 <p>Simulez un d&#233;placement en renseignant les adresses de d&#233;part et d&#8217;arriv&#233;e. Obtenez une estimation instantan&#233;e avant de valider la demande de convoyage. Id&#233;al pour planifier les r&#233;affectations de v&#233;hicules entre sites.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon"><i class="fas fa-camera"></i></div>
-                <h3>EDL num&#233;riques</h3>
+                <h3 class="h-ico"><i class="fas fa-camera h-ico-i" aria-hidden="true"></i>EDL num&#233;riques</h3>
                 <p>Chaque &#233;tat des lieux est num&#233;ris&#233; : photos, signatures, relev&#233;s. Les documents PDF sont archiv&#233;s et rattach&#233;s &#224; la fiche du v&#233;hicule concern&#233;. Fini les papiers perdus et les contestations sans preuve.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon green"><i class="fas fa-history"></i></div>
-                <h3>Historique complet</h3>
+                <h3 class="h-ico"><i class="fas fa-history h-ico-i green" aria-hidden="true"></i>Historique complet</h3>
                 <p>Retrouvez l&#8217;int&#233;gralit&#233; des missions, &#233;tats des lieux et interventions r&#233;alis&#233;s sur chaque v&#233;hicule. L&#8217;historique est class&#233; chronologiquement et consultable &#224; tout moment, m&#234;me des mois apr&#232;s la prestation.</p>
             </div>
             <div class="av-card">
-                <div class="av-icon amber"><i class="fas fa-users"></i></div>
-                <h3>Multi-utilisateur</h3>
+                <h3 class="h-ico"><i class="fas fa-users h-ico-i amber" aria-hidden="true"></i>Multi-utilisateur</h3>
                 <p>Invitez plusieurs collaborateurs &#224; acc&#233;der &#224; l&#8217;espace flotte. Chaque utilisateur dispose de ses propres identifiants et peut consulter ou modifier les fiches v&#233;hicules selon les besoins de votre organisation.</p>
             </div>
         </div>
